@@ -23,3 +23,14 @@ npm run dev
 ## 题目位置
 
 题目是 `content/questions/` 下的 Markdown 文件。新增题目时保持现有 frontmatter 字段即可。
+
+## 开发校验
+
+```bash
+npm run format
+npm run lint
+npm run typecheck
+npm test
+```
+
+提交前会自动格式化并检查暂存文件，提交说明需使用 Conventional Commits，例如 `feat: 增加题库`、`fix: 修复搜索结果`。

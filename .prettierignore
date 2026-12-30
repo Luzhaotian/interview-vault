@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+.agents
+.impeccable
+.claude
+package-lock.json

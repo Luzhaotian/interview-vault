@@ -1,9 +1,4 @@
-import {
-  CATEGORIES,
-  type Category,
-  type Difficulty,
-  type Question,
-} from '../content/types'
+import { CATEGORIES, type Category, type Difficulty, type Question } from '../content/types'
 
 const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard']
 

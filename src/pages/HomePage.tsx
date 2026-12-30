@@ -28,9 +28,7 @@ export function HomePage() {
               <span className="call-no">{callNumber(daily)}</span>
               <h1>{daily.title}</h1>
             </div>
-            <p className="lead">
-              每日一题 · {daily.category} · 先自己组织一遍回答，再翻开对照。
-            </p>
+            <p className="lead">每日一题 · {daily.category} · 先自己组织一遍回答，再翻开对照。</p>
             <div className="hero-actions">
               <Link className="btn btn-primary" to="/practice/session?mode=daily">
                 开始这题

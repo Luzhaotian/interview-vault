@@ -50,17 +50,32 @@ function QuestionDetail({ id }: { id: string }) {
       </div>
       <p className="lead">{question.question}</p>
       <div className="hero-actions">
-        <button className="btn btn-primary" type="button" onClick={() => setRevealed((value) => !value)}>
+        <button
+          className="btn btn-primary"
+          type="button"
+          onClick={() => setRevealed((value) => !value)}
+        >
           {revealed ? '收起答案' : '显示答案'}
         </button>
-        <button className="btn btn-secondary" type="button" onClick={() => toggleFavorite(question.id)}>
+        <button
+          className="btn btn-secondary"
+          type="button"
+          onClick={() => toggleFavorite(question.id)}
+        >
           {favorited ? '已收藏' : '收藏'}
         </button>
-        <Link className="btn btn-ghost" to={`/practice/session?mode=sequential&category=${encodeURIComponent(question.category)}`}>
+        <Link
+          className="btn btn-ghost"
+          to={`/practice/session?mode=sequential&category=${encodeURIComponent(question.category)}`}
+        >
           练习这一架
         </Link>
       </div>
-      {revealed ? <AnswerPanel question={question} /> : <p className="muted">先自己组织一遍回答，再展开对照。</p>}
+      {revealed ? (
+        <AnswerPanel question={question} />
+      ) : (
+        <p className="muted">先自己组织一遍回答，再展开对照。</p>
+      )}
       <div className="pager">
         {prev ? (
           <Link to={`/q/${prev.id}`}>

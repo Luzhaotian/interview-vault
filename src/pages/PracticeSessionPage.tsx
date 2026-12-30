@@ -14,7 +14,9 @@ export function PracticeSessionPage() {
   const { progress, markQuestion } = useProgress()
   const mode = params.get('mode') ?? 'sequential'
   const categoryParam = params.get('category')
-  const category = CATEGORIES.includes(categoryParam as Category) ? (categoryParam as Category) : 'all'
+  const category = CATEGORIES.includes(categoryParam as Category)
+    ? (categoryParam as Category)
+    : 'all'
 
   const [sessionQuestions] = useState(() => {
     if (mode === 'daily') {

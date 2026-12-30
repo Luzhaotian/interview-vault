@@ -18,7 +18,11 @@ export function ReviewPage() {
         <h1>错题和收藏</h1>
       </section>
       <div className="pill-row review-tabs">
-        <button className={`pill ${tab === 'wrong' ? 'is-active' : ''}`} type="button" onClick={() => setTab('wrong')}>
+        <button
+          className={`pill ${tab === 'wrong' ? 'is-active' : ''}`}
+          type="button"
+          onClick={() => setTab('wrong')}
+        >
           错题 {progress.wrongIds.length}
         </button>
         <button
@@ -31,7 +35,9 @@ export function ReviewPage() {
       </div>
       {list.length === 0 ? (
         <div className="empty-card">
-          {tab === 'wrong' ? '还没有错题。刷题时点“还不会”，就会出现在这里。' : '还没有收藏。看题时点收藏，方便回头再看。'}
+          {tab === 'wrong'
+            ? '还没有错题。刷题时点“还不会”，就会出现在这里。'
+            : '还没有收藏。看题时点收藏，方便回头再看。'}
         </div>
       ) : (
         <QuestionList questions={list} />

@@ -7,7 +7,11 @@ export function filterQuestions(questions: Question[], filters: QuestionFilters)
     if (filters.category && filters.category !== 'all' && question.category !== filters.category) {
       return false
     }
-    if (filters.difficulty && filters.difficulty !== 'all' && question.difficulty !== filters.difficulty) {
+    if (
+      filters.difficulty &&
+      filters.difficulty !== 'all' &&
+      question.difficulty !== filters.difficulty
+    ) {
       return false
     }
     if (filters.tag && !question.tags.includes(filters.tag)) {
