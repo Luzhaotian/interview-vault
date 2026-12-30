@@ -11,6 +11,8 @@ npm run dev
 
 开发地址：http://127.0.0.1:5188/
 
+线上地址：https://luzhaotian.github.io/interview-vault/
+
 ## 功能
 
 - 按分类、难度、关键词查题
