@@ -1,0 +1,48 @@
+export const CATEGORIES = [
+  'JavaScript',
+  'TypeScript',
+  'Vue',
+  'React',
+  '浏览器与网络',
+  '前端工程化',
+  'Go',
+  'Agent',
+  '算法',
+] as const
+
+export type Category = (typeof CATEGORIES)[number]
+export type Difficulty = 'easy' | 'medium' | 'hard'
+export type PracticeMark = 'known' | 'unknown'
+
+export type Question = {
+  id: string
+  title: string
+  category: Category
+  difficulty: Difficulty
+  tags: string[]
+  question: string
+  answerFocus: string
+  answer: string
+  followUps: string[]
+}
+
+export type QuestionFilters = {
+  category?: Category | 'all'
+  difficulty?: Difficulty | 'all'
+  tag?: string
+  query?: string
+}
+
+export type ProgressState = {
+  favorites: string[]
+  wrongIds: string[]
+  marks: Record<string, PracticeMark>
+  practicedIds: string[]
+  lastPracticeAt?: string
+}
+
+export const DIFFICULTY_LABEL: Record<Difficulty, string> = {
+  easy: '简单',
+  medium: '中等',
+  hard: '困难',
+}
