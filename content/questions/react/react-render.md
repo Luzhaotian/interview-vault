@@ -2,6 +2,7 @@
 id: react-render
 title: React 为什么会重新渲染？
 category: React
+hot: true
 difficulty: medium
 tags:
   - 渲染

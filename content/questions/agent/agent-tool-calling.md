@@ -2,6 +2,7 @@
 id: agent-tool-calling
 title: Tool Calling 的基本流程是什么？
 category: Agent
+hot: true
 difficulty: medium
 tags:
   - Tool Calling

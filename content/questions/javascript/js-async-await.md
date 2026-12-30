@@ -2,6 +2,7 @@
 id: js-async-await
 title: async/await 和 Promise 是什么关系？
 category: JavaScript
+hot: true
 difficulty: medium
 tags:
   - async

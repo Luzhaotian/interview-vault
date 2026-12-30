@@ -2,6 +2,7 @@
 id: go-map-concurrent
 title: Go 的 map 并发安全吗？
 category: Go
+hot: true
 difficulty: medium
 tags:
   - map

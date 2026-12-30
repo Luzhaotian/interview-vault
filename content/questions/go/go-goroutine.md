@@ -2,6 +2,7 @@
 id: go-goroutine
 title: goroutine 和线程有什么区别？
 category: Go
+hot: true
 difficulty: easy
 tags:
   - goroutine

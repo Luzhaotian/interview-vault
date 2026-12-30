@@ -79,6 +79,7 @@ export function parseQuestionMarkdown(raw: string): Question {
     category: category as Category,
     difficulty: difficulty as Difficulty,
     tags: asStringArray(data.tags),
+    hot: data.hot === 'true',
     question: asString(data.question, 'question'),
     answerFocus: asString(data.answerFocus, 'answerFocus'),
     answer: body,

@@ -2,6 +2,7 @@
 id: algo-reverse-list
 title: 如何反转链表？
 category: 算法
+hot: true
 difficulty: easy
 tags:
   - 链表

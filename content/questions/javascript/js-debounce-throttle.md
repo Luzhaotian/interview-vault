@@ -2,6 +2,7 @@
 id: js-debounce-throttle
 title: 防抖和节流有什么区别？
 category: JavaScript
+hot: true
 difficulty: medium
 tags:
   - 防抖

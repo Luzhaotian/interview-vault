@@ -2,6 +2,7 @@
 id: go-slice-map
 title: slice 和 array 有什么区别？
 category: Go
+hot: true
 difficulty: medium
 tags:
   - slice

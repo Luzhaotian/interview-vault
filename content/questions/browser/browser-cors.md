@@ -2,6 +2,7 @@
 id: browser-cors
 title: 什么是跨域？CORS 怎么工作？
 category: 浏览器与网络
+hot: true
 difficulty: medium
 tags:
   - CORS

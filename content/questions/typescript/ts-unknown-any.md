@@ -2,6 +2,7 @@
 id: ts-unknown-any
 title: any 和 unknown 有什么区别？
 category: TypeScript
+hot: true
 difficulty: easy
 tags:
   - 类型安全

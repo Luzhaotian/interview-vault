@@ -2,6 +2,7 @@
 id: vue-reactivity
 title: Vue 3 响应式是怎么实现的？
 category: Vue
+hot: true
 difficulty: medium
 tags:
   - 响应式

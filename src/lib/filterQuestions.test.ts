@@ -8,6 +8,7 @@ const questions: Question[] = [
     category: 'JavaScript',
     difficulty: 'easy',
     tags: ['闭包', '作用域'],
+    hot: true,
     question: '什么是闭包？',
     answerFocus: '函数记住外部变量',
     answer: '闭包可以访问定义时的作用域。',
@@ -19,6 +20,7 @@ const questions: Question[] = [
     category: 'Vue',
     difficulty: 'medium',
     tags: ['响应式'],
+    hot: false,
     question: 'ref 和 reactive 有什么区别？',
     answerFocus: 'ref 适合基本类型',
     answer: 'reactive 只能代理对象。',
@@ -40,5 +42,9 @@ describe('filterQuestions', () => {
     expect(filterQuestions(questions, { query: 'reactive' }).map((item) => item.id)).toEqual([
       'vue-ref',
     ])
+  })
+
+  it('filters high-frequency questions', () => {
+    expect(filterQuestions(questions, { hot: true }).map((item) => item.id)).toEqual(['js-closure'])
   })
 })

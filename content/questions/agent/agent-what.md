@@ -2,6 +2,7 @@
 id: agent-what
 title: 什么是 AI Agent？它和直接调大模型有什么区别？
 category: Agent
+hot: true
 difficulty: easy
 tags:
   - Agent

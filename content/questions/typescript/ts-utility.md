@@ -2,6 +2,7 @@
 id: ts-utility
 title: 常用工具类型有哪些？
 category: TypeScript
+hot: true
 difficulty: medium
 tags:
   - 工具类型

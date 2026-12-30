@@ -2,6 +2,7 @@
 id: go-channel
 title: channel 应该怎么用？
 category: Go
+hot: true
 difficulty: medium
 tags:
   - channel

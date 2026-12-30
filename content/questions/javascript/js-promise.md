@@ -2,6 +2,7 @@
 id: js-promise
 title: 如何手写一个 Promise？
 category: JavaScript
+hot: true
 difficulty: hard
 tags:
   - Promise

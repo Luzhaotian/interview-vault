@@ -2,6 +2,7 @@
 id: algo-two-sum
 title: 两数之和怎么做？
 category: 算法
+hot: true
 difficulty: easy
 tags:
   - 哈希表

@@ -2,6 +2,7 @@
 id: go-gmp
 title: GMP 调度模型是什么？
 category: Go
+hot: true
 difficulty: hard
 tags:
   - GMP

@@ -2,6 +2,7 @@
 id: js-event-loop
 title: 浏览器里的事件循环是怎么跑的？
 category: JavaScript
+hot: true
 difficulty: medium
 tags:
   - 事件循环

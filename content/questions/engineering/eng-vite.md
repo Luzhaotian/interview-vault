@@ -2,6 +2,7 @@
 id: eng-vite
 title: Vite 为什么比传统打包更快？
 category: 前端工程化
+hot: true
 difficulty: medium
 tags:
   - Vite

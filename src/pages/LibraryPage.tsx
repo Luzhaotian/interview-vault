@@ -18,6 +18,7 @@ export function LibraryPage() {
     : 'all'
   const difficulty = (searchParams.get('difficulty') as Difficulty | 'all' | null) ?? 'all'
   const query = searchParams.get('q') ?? ''
+  const hotOnly = searchParams.get('hot') === '1'
 
   const filtered = useMemo(
     () =>
@@ -26,9 +27,10 @@ export function LibraryPage() {
           category,
           difficulty: DIFFICULTIES.includes(difficulty) ? difficulty : 'all',
           query,
+          hot: hotOnly,
         }),
       ),
-    [category, difficulty, query],
+    [category, difficulty, query, hotOnly],
   )
 
   function updateParam(key: string, value: string) {
@@ -78,6 +80,13 @@ export function LibraryPage() {
           ))}
         </div>
         <div className="pill-row">
+          <button
+            className={`pill ${hotOnly ? 'is-active' : ''}`}
+            type="button"
+            onClick={() => updateParam('hot', hotOnly ? '' : '1')}
+          >
+            高频
+          </button>
           {DIFFICULTIES.map((item) => (
             <button
               key={item}

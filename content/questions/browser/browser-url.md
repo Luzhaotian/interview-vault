@@ -2,6 +2,7 @@
 id: browser-url
 title: 从输入 URL 到页面展示发生了什么？
 category: 浏览器与网络
+hot: true
 difficulty: medium
 tags:
   - 浏览器

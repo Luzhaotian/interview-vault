@@ -2,6 +2,7 @@
 id: vue-computed-watch
 title: computed 和 watch 怎么选？
 category: Vue
+hot: true
 difficulty: easy
 tags:
   - computed

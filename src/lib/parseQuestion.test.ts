@@ -30,8 +30,14 @@ describe('parseQuestionMarkdown', () => {
       question: '什么是闭包？请结合作用域链说明。',
       answerFocus: '闭包是函数和其词法环境的组合。',
       followUps: ['闭包会造成内存泄漏吗？'],
+      hot: false,
     })
     expect(question.answer).toContain('函数可以记住定义时的变量。')
+  })
+
+  it('parses the high-frequency flag', () => {
+    const marked = sample.replace('difficulty: easy', 'difficulty: easy\nhot: true')
+    expect(parseQuestionMarkdown(marked).hot).toBe(true)
   })
 
   it('rejects unknown categories', () => {

@@ -2,6 +2,7 @@
 id: ts-generic
 title: 泛型解决什么问题？
 category: TypeScript
+hot: true
 difficulty: medium
 tags:
   - 泛型

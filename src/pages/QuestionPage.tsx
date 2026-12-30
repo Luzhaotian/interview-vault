@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { getQuestionById, questions } from '../content/loadQuestions'
 import { AnswerPanel } from '../components/AnswerPanel'
 import { DifficultyChip } from '../components/DifficultyChip'
+import { HotMark } from '../components/HotMark'
 import { callNumber } from '../lib/callNumber'
 import { useProgress } from '../state/progressContext'
 
@@ -14,7 +15,7 @@ export function QuestionPage() {
 function QuestionDetail({ id }: { id: string }) {
   const question = getQuestionById(id)
   const { progress, toggleFavorite } = useProgress()
-  const [revealed, setRevealed] = useState(false)
+  const [revealed, setRevealed] = useState(true)
 
   if (!question) {
     return (
@@ -42,6 +43,7 @@ function QuestionDetail({ id }: { id: string }) {
       <div className="tag-row">
         <span className="chip">{question.category}</span>
         <DifficultyChip difficulty={question.difficulty} />
+        {question.hot ? <HotMark /> : null}
         {question.tags.map((tag) => (
           <span key={tag} className="chip chip-ghost">
             {tag}

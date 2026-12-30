@@ -2,6 +2,7 @@
 id: react-hooks-rules
 title: Hooks 为什么不能写在条件语句里？
 category: React
+hot: true
 difficulty: easy
 tags:
   - Hooks

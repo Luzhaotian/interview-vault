@@ -2,6 +2,7 @@
 id: browser-cache
 title: 强缓存和协商缓存有什么区别？
 category: 浏览器与网络
+hot: true
 difficulty: medium
 tags:
   - HTTP

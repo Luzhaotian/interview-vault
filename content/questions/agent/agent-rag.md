@@ -2,6 +2,7 @@
 id: agent-rag
 title: RAG 是什么？它解决什么问题？
 category: Agent
+hot: true
 difficulty: medium
 tags:
   - RAG

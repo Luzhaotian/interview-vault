@@ -2,6 +2,7 @@
 id: js-prototype
 title: 原型和原型链是什么？
 category: JavaScript
+hot: true
 difficulty: easy
 tags:
   - 原型

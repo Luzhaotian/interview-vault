@@ -2,6 +2,7 @@
 id: ts-type-interface
 title: type 和 interface 有什么区别？
 category: TypeScript
+hot: true
 difficulty: easy
 tags:
   - type

@@ -2,6 +2,7 @@
 id: algo-lru
 title: 如何实现 LRU 缓存？
 category: 算法
+hot: true
 difficulty: medium
 tags:
   - LRU

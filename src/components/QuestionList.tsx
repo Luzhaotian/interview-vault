@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import type { Question } from '../content/types'
 import { callNumber } from '../lib/callNumber'
 import { DifficultyChip } from './DifficultyChip'
+import { HotMark } from './HotMark'
 
 export function QuestionList({ questions }: { questions: Question[] }) {
   if (questions.length === 0) {
@@ -14,7 +15,10 @@ export function QuestionList({ questions }: { questions: Question[] }) {
         <Link key={question.id} className="question-row" to={`/q/${question.id}`}>
           <span className="call-no">{callNumber(question)}</span>
           <div>
-            <h3>{question.title}</h3>
+            <h3>
+              {question.title}
+              {question.hot ? <HotMark /> : null}
+            </h3>
             <p className="question-meta">
               {question.category}
               {question.tags.length > 0 ? ` · ${question.tags.join(' · ')}` : ''}

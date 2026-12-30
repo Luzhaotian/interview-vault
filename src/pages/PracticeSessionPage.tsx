@@ -4,6 +4,7 @@ import { CATEGORIES, type Category } from '../content/types'
 import { questions } from '../content/loadQuestions'
 import { AnswerPanel } from '../components/AnswerPanel'
 import { DifficultyChip } from '../components/DifficultyChip'
+import { HotMark } from '../components/HotMark'
 import { callNumber, sortByShelf } from '../lib/callNumber'
 import { filterQuestions } from '../lib/filterQuestions'
 import { pickDailyQuestion, shuffleQuestions, todayKey } from '../lib/practice'
@@ -93,6 +94,7 @@ export function PracticeSessionPage() {
       <div className="tag-row">
         <span className="chip">{current.category}</span>
         <DifficultyChip difficulty={current.difficulty} />
+        {current.hot ? <HotMark /> : null}
       </div>
       <p className="lead">{current.question}</p>
       {!revealed ? (

@@ -17,6 +17,9 @@ export function filterQuestions(questions: Question[], filters: QuestionFilters)
     if (filters.tag && !question.tags.includes(filters.tag)) {
       return false
     }
+    if (filters.hot && !question.hot) {
+      return false
+    }
     if (!query) {
       return true
     }

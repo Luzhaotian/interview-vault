@@ -2,6 +2,7 @@
 id: js-closure
 title: 什么是闭包？
 category: JavaScript
+hot: true
 difficulty: easy
 tags:
   - 闭包

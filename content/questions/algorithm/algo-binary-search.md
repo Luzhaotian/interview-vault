@@ -2,6 +2,7 @@
 id: algo-binary-search
 title: 二分查找的边界怎么处理？
 category: 算法
+hot: true
 difficulty: medium
 tags:
   - 二分查找

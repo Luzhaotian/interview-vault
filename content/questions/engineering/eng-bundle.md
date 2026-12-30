@@ -2,6 +2,7 @@
 id: eng-bundle
 title: 前端如何做包体积优化？
 category: 前端工程化
+hot: true
 difficulty: medium
 tags:
   - 性能

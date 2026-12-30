@@ -2,6 +2,7 @@
 id: react-fiber
 title: React Fiber 解决了什么问题？
 category: React
+hot: true
 difficulty: hard
 tags:
   - Fiber

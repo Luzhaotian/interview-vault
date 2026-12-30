@@ -2,6 +2,7 @@
 id: browser-event
 title: 事件捕获、冒泡和委托是什么？
 category: 浏览器与网络
+hot: true
 difficulty: easy
 tags:
   - 事件

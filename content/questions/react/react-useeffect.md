@@ -2,6 +2,7 @@
 id: react-useeffect
 title: useEffect 的依赖和清理函数怎么理解？
 category: React
+hot: true
 difficulty: medium
 tags:
   - useEffect

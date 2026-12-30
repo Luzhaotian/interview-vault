@@ -34,6 +34,19 @@
   --brass: #8a6a28;
   --inset: #eef3ef;
   --focus: rgba(31, 107, 74, 0.35);
+  --scrollbar-size: 6px;
+  --scrollbar-thumb: rgba(27, 36, 32, 0.22);
+  --scrollbar-thumb-hover: rgba(27, 36, 32, 0.4);
+  --scrollbar-thumb-active: rgba(31, 107, 74, 0.55);
+  --scrollbar-thumb-inverse: rgba(244, 247, 245, 0.28);
+  --scrollbar-thumb-inverse-hover: rgba(244, 247, 245, 0.46);
+  --code-comment: rgba(244, 247, 245, 0.48);
+  --code-keyword: #d7c48a;
+  --code-string: #b7d7a8;
+  --code-number: #e0b48a;
+  --code-title: #d5e4db;
+  --code-type: #cfe0d6;
+  --code-deletion: #e3a39b;
   --display: 'Source Sans 3', 'Noto Sans SC', 'PingFang SC', sans-serif;
   --body: 'Noto Sans SC', 'Source Sans 3', 'PingFang SC', sans-serif;
   --space: 8px;
@@ -45,6 +58,33 @@
 
 * {
   box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border: 1px solid transparent;
+  border-radius: var(--radius-chip);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-active);
 }
 
 html,
@@ -200,6 +240,13 @@ input:focus-visible {
   font-size: 12px;
 }
 
+.shelf-link.active .shelf-code,
+.shelf-link.active .shelf-count,
+.shelf-link.active:hover .shelf-code,
+.shelf-link.active:hover .shelf-count {
+  color: var(--sheet);
+}
+
 .shelf-count {
   color: var(--muted);
   font-size: 12px;
@@ -221,6 +268,20 @@ input:focus-visible {
 .empty-card {
   display: grid;
   gap: 16px;
+}
+
+.home > *,
+.stack-lg > *,
+.question-sheet > *,
+.answer-panel > *,
+.catalog-card > *,
+.page-intro > *,
+.toolbar > *,
+.result-card > *,
+.empty-card > *,
+.markdown-body,
+.code-block {
+  min-width: 0;
 }
 
 .home-pair {
@@ -254,7 +315,7 @@ input:focus-visible {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 .sheet-head .call-no {
@@ -264,6 +325,7 @@ input:focus-visible {
 
 .sheet-head h1 {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .daily-card h1,
@@ -450,6 +512,27 @@ h2 {
   font-size: 16px;
 }
 
+.question-row h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hot-mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 1px 8px;
+  background: rgba(138, 106, 40, 0.12);
+  color: var(--brass);
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: var(--radius-chip);
+}
+
 .question-meta {
   margin-top: 4px;
   font-size: 13px;
@@ -536,7 +619,6 @@ h2 {
 }
 
 .markdown-body {
-  max-width: 68ch;
   line-height: 1.8;
 }
 
@@ -546,12 +628,93 @@ h2 {
   margin: 0 0 12px;
 }
 
+.code-block {
+  margin: 0 0 12px;
+  max-width: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--sheet);
+  border-radius: var(--radius-control);
+}
+
+.code-lang {
+  padding: 10px 16px 0;
+  color: rgba(244, 247, 245, 0.72);
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
 .markdown-body pre {
+  max-width: 100%;
   overflow: auto;
+  margin: 0;
   padding: 16px;
   background: var(--ink);
   color: var(--sheet);
   border-radius: var(--radius-control);
+  scrollbar-color: var(--scrollbar-thumb-inverse) transparent;
+}
+
+.code-block pre {
+  border-radius: 0;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: var(--code-comment);
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-meta,
+.hljs-name {
+  color: var(--code-keyword);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition {
+  color: var(--code-string);
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-symbol {
+  color: var(--code-number);
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-built_in,
+.hljs-attr,
+.hljs-attribute {
+  color: var(--code-title);
+}
+
+.hljs-type,
+.hljs-params,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-property {
+  color: var(--code-type);
+}
+
+.hljs-deletion {
+  color: var(--code-deletion);
+}
+
+.markdown-body pre::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb-inverse);
+}
+
+.markdown-body pre::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-inverse-hover);
+}
+
+.markdown-body pre::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-inverse-hover);
 }
 
 .markdown-body code {
@@ -593,7 +756,8 @@ h2 {
 }
 
 .question-sheet {
-  max-width: 760px;
+  width: 100%;
+  min-width: 0;
 }
 
 .review-tabs {

@@ -2,6 +2,7 @@
 id: ts-infer
 title: infer 是做什么的？
 category: TypeScript
+hot: true
 difficulty: hard
 tags:
   - infer

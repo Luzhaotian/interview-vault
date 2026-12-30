@@ -15,6 +15,9 @@ colors:
   inset: '#eef3ef'
   focus: 'rgba(31, 107, 74, 0.35)'
   selection: '#cfe0d6'
+  code-keyword: '#d7c48a'
+  code-string: '#b7d7a8'
+  code-number: '#e0b48a'
 typography:
   display:
     fontFamily: 'Source Sans 3, Noto Sans SC, PingFang SC, sans-serif'
@@ -80,6 +83,10 @@ components:
     textColor: '{colors.sheet}'
     rounded: '{rounded.control}'
     padding: '8px 10px'
+  scrollbar-thumb:
+    backgroundColor: 'rgba(27, 36, 32, 0.22)'
+    rounded: '{rounded.chip}'
+    width: '6px'
   input-search:
     backgroundColor: '{colors.inset}'
     textColor: '{colors.ink}'
@@ -149,7 +156,7 @@ components:
 
 ## Layout
 
-桌面是 232px 左栏加主区。主区内边距 28px 32px 64px。首页上排是 1.2fr / 0.8fr 的今日题与查题，下面是带索书号的题目行。间距以 8px 为底，组内 8–16px，卡片内边距 22px。
+桌面是 232px 左栏加主区。主区内边距 28px 32px 64px。首页上排是 1.2fr / 0.8fr 的今日题与查题，下面是带索书号的题目行。题目详情和练习会话的题卡拉满主区宽度。间距以 8px 为底，组内 8–16px，卡片内边距 22px。
 
 960px 以下左栏改到顶部，主导航四列，架位三列。640px 以下首页两卡改单列，题目行单列，统计仍两列。
 
@@ -175,7 +182,7 @@ components:
 
 ### Navigation
 
-左栏四项：首页、题库、刷题、复习。当前项 10px 圆角、架位绿底、题卡纸字。架位行显示代码、分类名和题量；窄屏隐藏题量。
+左栏四项：首页、题库、刷题、复习。当前项 10px 圆角、架位绿底、题卡纸字。架位行显示代码、分类名和题量；选中时架位代码和题量也改用题卡纸色，避免和绿底撞色。窄屏隐藏题量。
 
 ### Catalog Card
 
@@ -183,7 +190,11 @@ components:
 
 ### Question Row
 
-72px 索书号、题名与分类标签、难度标记。悬停内凹底。
+72px 索书号、题名与分类标签、难度标记。高频题在题名旁加黄铜「高频」标记。悬停内凹底。
+
+### Hot Mark
+
+高频题用黄铜字「高频」胶囊标记，出现在列表题名旁和题目页标签行。题库可用「高频」筛选。
 
 ### Difficulty Mark
 
@@ -192,6 +203,14 @@ components:
 ### Call Number
 
 如 `VUE-03`。列表、今日题、题目页共用。
+
+### Scrollbar
+
+6px 细滚动条，轨道透明，滑块用墨色低透明胶囊。悬停加深，按下用架位绿。代码块深底上改用浅色滑块。
+
+### Code Block
+
+墨色底代码块，顶部显示语言名，并按 JavaScript、TypeScript、Go、Vue 做语法高亮。
 
 ## Do's and Don'ts
 

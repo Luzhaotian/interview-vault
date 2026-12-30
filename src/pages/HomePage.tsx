@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { questions } from '../content/loadQuestions'
+import { HotMark } from '../components/HotMark'
 import { QuestionList } from '../components/QuestionList'
 import { callNumber, sortByShelf } from '../lib/callNumber'
 import { filterQuestions } from '../lib/filterQuestions'
@@ -65,6 +66,7 @@ export function HomePage() {
                 <Link key={question.id} to={`/q/${question.id}`}>
                   <span className="call-no">{callNumber(question)}</span>
                   {question.title}
+                  {question.hot ? <HotMark /> : null}
                 </Link>
               ))}
             </div>

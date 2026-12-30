@@ -2,6 +2,7 @@
 id: vue-composition
 title: Composition API 比 Options API 好在哪？
 category: Vue
+hot: true
 difficulty: medium
 tags:
   - Composition API

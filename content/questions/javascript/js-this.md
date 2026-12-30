@@ -2,6 +2,7 @@
 id: js-this
 title: this 的指向怎么判断？
 category: JavaScript
+hot: true
 difficulty: easy
 tags:
   - this

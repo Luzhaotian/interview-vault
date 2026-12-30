@@ -20,6 +20,7 @@ export type Question = {
   category: Category
   difficulty: Difficulty
   tags: string[]
+  hot: boolean
   question: string
   answerFocus: string
   answer: string
@@ -31,6 +32,7 @@ export type QuestionFilters = {
   difficulty?: Difficulty | 'all'
   tag?: string
   query?: string
+  hot?: boolean
 }
 
 export type ProgressState = {
