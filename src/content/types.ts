@@ -8,6 +8,7 @@ export const CATEGORIES = [
   'Go',
   'Agent',
   '算法',
+  '真实面试题一',
 ] as const
 
 export type Category = (typeof CATEGORIES)[number]

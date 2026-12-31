@@ -13,6 +13,7 @@ const PREFIX: Record<Category, string> = {
   Go: 'GO',
   Agent: 'AG',
   算法: 'ALGO',
+  真实面试题一: 'R1',
 }
 
 export function callNumber(question: Question): string {
