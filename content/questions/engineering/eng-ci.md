@@ -1,7 +1,7 @@
 ---
 id: eng-ci
 title: 前端项目为什么要做 CI？
-category: 前端工程化
+category: 全站工程化
 difficulty: easy
 tags:
   - CI

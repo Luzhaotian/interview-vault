@@ -1,7 +1,7 @@
 ---
 id: eng-sourcemap
 title: Source Map 是做什么的？
-category: 前端工程化
+category: 全站工程化
 difficulty: easy
 tags:
   - Source Map

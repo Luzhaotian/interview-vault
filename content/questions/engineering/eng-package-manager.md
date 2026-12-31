@@ -1,7 +1,7 @@
 ---
 id: eng-package-manager
 title: npm、yarn、pnpm 有什么区别？
-category: 前端工程化
+category: 全站工程化
 hot: true
 difficulty: medium
 tags:

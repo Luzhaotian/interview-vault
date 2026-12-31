@@ -1,7 +1,7 @@
 ---
 id: eng-webpack-vite
 title: Webpack 和 Vite 有什么区别？
-category: 前端工程化
+category: 全站工程化
 hot: true
 difficulty: medium
 tags:

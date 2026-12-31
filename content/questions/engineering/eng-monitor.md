@@ -1,7 +1,7 @@
 ---
 id: eng-monitor
 title: 前端监控一般看哪些指标？
-category: 前端工程化
+category: 全站工程化
 difficulty: medium
 tags:
   - 监控

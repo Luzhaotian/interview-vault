@@ -1,7 +1,7 @@
 ---
 id: eng-code-split
 title: 路由懒加载解决什么问题？
-category: 前端工程化
+category: 全站工程化
 difficulty: medium
 tags:
   - 懒加载

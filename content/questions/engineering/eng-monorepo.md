@@ -1,7 +1,7 @@
 ---
 id: eng-monorepo
 title: 什么时候适合上 monorepo？
-category: 前端工程化
+category: 全站工程化
 difficulty: hard
 tags:
   - monorepo

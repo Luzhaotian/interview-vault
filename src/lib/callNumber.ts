@@ -9,7 +9,7 @@ const PREFIX: Record<Category, string> = {
   Vue: 'VUE',
   React: 'REACT',
   浏览器与网络: 'WEB',
-  前端工程化: 'ENG',
+  全站工程化: 'SITE',
   Go: 'GO',
   Agent: 'AG',
   算法: 'ALGO',

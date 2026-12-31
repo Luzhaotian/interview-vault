@@ -1,7 +1,7 @@
 ---
 id: eng-first-paint
 title: 首屏加载慢时你会怎么查？
-category: 前端工程化
+category: 全站工程化
 hot: true
 difficulty: medium
 tags:

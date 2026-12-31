@@ -1,7 +1,7 @@
 ---
 id: eng-render-modes
 title: CSR、SSR、SSG 怎么选？
-category: 前端工程化
+category: 全站工程化
 hot: true
 difficulty: medium
 tags:

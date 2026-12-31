@@ -4,13 +4,24 @@ export const CATEGORIES = [
   'Vue',
   'React',
   '浏览器与网络',
-  '前端工程化',
+  '全站工程化',
   'Go',
   'Agent',
   '算法',
 ] as const
 
 export type Category = (typeof CATEGORIES)[number]
+
+const CATEGORY_ALIASES: Record<string, Category> = {
+  前端工程化: '全站工程化',
+}
+
+export function resolveCategory(value: string | null | undefined): Category | undefined {
+  if (!value) return undefined
+  if (CATEGORIES.includes(value as Category)) return value as Category
+  return CATEGORY_ALIASES[value]
+}
+
 export type Difficulty = 'easy' | 'medium' | 'hard'
 export type PracticeMark = 'known' | 'unknown'
 

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { CATEGORIES, type Category, type Difficulty } from '../content/types'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { CATEGORIES, resolveCategory, type Difficulty } from '../content/types'
 import { questions } from '../content/loadQuestions'
 import { QuestionList } from '../components/QuestionList'
 import { filterQuestions } from '../lib/filterQuestions'
@@ -13,9 +13,8 @@ export function LibraryPage() {
   const { category: categoryParam } = useParams()
   const [searchParams, setSearchParams] = useSearchParams()
   const decodedCategory = categoryParam ? decodeURIComponent(categoryParam) : 'all'
-  const category = CATEGORIES.includes(decodedCategory as Category)
-    ? (decodedCategory as Category)
-    : 'all'
+  const resolvedCategory = resolveCategory(decodedCategory)
+  const category = resolvedCategory ?? 'all'
   const difficulty = (searchParams.get('difficulty') as Difficulty | 'all' | null) ?? 'all'
   const query = searchParams.get('q') ?? ''
   const hotOnly = searchParams.get('hot') === '1'
@@ -32,6 +31,10 @@ export function LibraryPage() {
       ),
     [category, difficulty, query, hotOnly],
   )
+
+  if (decodedCategory === '前端工程化') {
+    return <Navigate to={`/library/${encodeURIComponent('全站工程化')}`} replace />
+  }
 
   function updateParam(key: string, value: string) {
     const next = new URLSearchParams(searchParams)

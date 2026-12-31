@@ -1,7 +1,7 @@
 ---
 id: eng-lint
 title: ESLint 和 Prettier 分别做什么？
-category: 前端工程化
+category: 全站工程化
 difficulty: easy
 tags:
   - ESLint

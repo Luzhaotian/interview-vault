@@ -1,7 +1,7 @@
 ---
 id: eng-tree-shaking
 title: Tree Shaking 生效需要什么条件？
-category: 前端工程化
+category: 全站工程化
 difficulty: medium
 tags:
   - Tree Shaking

@@ -1,13 +1,12 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { CATEGORIES, type Category } from '../content/types'
+import { CATEGORIES, resolveCategory, type Category } from '../content/types'
 import { getQuestionById, questions } from '../content/loadQuestions'
 import { shelfCode } from '../lib/callNumber'
 
 function activeShelfCategory(pathname: string): Category | undefined {
   const libraryMatch = pathname.match(/^\/library\/([^/]+)$/)
   if (libraryMatch) {
-    const category = decodeURIComponent(libraryMatch[1])
-    return CATEGORIES.includes(category as Category) ? (category as Category) : undefined
+    return resolveCategory(decodeURIComponent(libraryMatch[1]))
   }
 
   const questionMatch = pathname.match(/^\/q\/([^/]+)$/)

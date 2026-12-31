@@ -1,7 +1,7 @@
 ---
 id: eng-hydrate
 title: SSR 水合失败常见原因有哪些？
-category: 前端工程化
+category: 全站工程化
 difficulty: hard
 tags:
   - SSR

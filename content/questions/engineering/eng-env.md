@@ -1,7 +1,7 @@
 ---
 id: eng-env
 title: 前端环境变量应该怎么管理？
-category: 前端工程化
+category: 全站工程化
 difficulty: medium
 tags:
   - 环境变量

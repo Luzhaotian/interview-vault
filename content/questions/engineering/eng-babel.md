@@ -1,7 +1,7 @@
 ---
 id: eng-babel
 title: Babel 在前端工程里做什么？
-category: 前端工程化
+category: 全站工程化
 difficulty: easy
 tags:
   - Babel

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { CATEGORIES, type Category } from '../content/types'
+import { resolveCategory } from '../content/types'
 import { questions } from '../content/loadQuestions'
 import { AnswerPanel } from '../components/AnswerPanel'
 import { DifficultyChip } from '../components/DifficultyChip'
@@ -15,9 +15,7 @@ export function PracticeSessionPage() {
   const { progress, markQuestion } = useProgress()
   const mode = params.get('mode') ?? 'sequential'
   const categoryParam = params.get('category')
-  const category = CATEGORIES.includes(categoryParam as Category)
-    ? (categoryParam as Category)
-    : 'all'
+  const category = resolveCategory(categoryParam) ?? 'all'
 
   const [sessionQuestions] = useState(() => {
     if (mode === 'daily') {

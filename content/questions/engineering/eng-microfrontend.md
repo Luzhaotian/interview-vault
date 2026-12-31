@@ -1,7 +1,7 @@
 ---
 id: eng-microfrontend
 title: 什么时候需要微前端？
-category: 前端工程化
+category: 全站工程化
 difficulty: hard
 tags:
   - 微前端
