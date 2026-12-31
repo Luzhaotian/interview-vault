@@ -11,8 +11,10 @@ tags:
 question: 请说明 sync.WaitGroup 的基本用法，以及 Add、Done、Wait 使用时要注意什么。
 answerFocus: WaitGroup 用来等待一组 goroutine 结束。启动前 Add，结束时 Done，主流程 Wait。Add 必须发生在 Wait 之前，计数不能变成负数，Done 最好放在 defer 里，避免中途返回导致永远等不到。
 followUps:
-  - 为什么不能在 goroutine 里面才 Add？
-  - WaitGroup 能用来限制并发数吗？
+  - question: 为什么不能在 goroutine 里面才 Add？
+    answer: Wait 可能在 Add 之前就开始等，计数还是 0 就会提前返回。Add 应在启动 goroutine 之前完成。
+  - question: WaitGroup 能用来限制并发数吗？
+    answer: 它只能等待一组任务结束，不能限制同时运行的数量。限流要用带缓冲的 channel、信号量或 worker 池。
 ---
 
 `main` 返回时不会等待其它 goroutine。要等一组任务完成，用 `sync.WaitGroup`：

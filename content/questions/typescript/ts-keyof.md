@@ -9,8 +9,10 @@ tags:
 question: 请解释 keyof 和 typeof 的作用，并写一个根据对象 key 安全取值的函数。
 answerFocus: typeof 在类型位置上取出值的类型；keyof 取出对象类型的键组成联合。两者结合可以写出类型安全的 get 函数。
 followUps:
-  - keyof any 是什么？
-  - 为什么直接用 string 索引可能不安全？
+  - question: keyof any 是什么？
+    answer: 结果是 string | number | symbol，也就是所有可能的对象键类型。它常被用作索引键的上界。
+  - question: 为什么直接用 string 索引可能不安全？
+    answer: 对象不一定接受任意字符串键，硬写成 string 索引会丢掉已知属性的精确类型，也可能读到并不存在的字段。
 ---
 
 - `typeof value` 用在类型上下文时，得到这个值的类型

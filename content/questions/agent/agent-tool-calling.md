@@ -10,8 +10,10 @@ tags:
 question: 请说明大模型工具调用的完整流程，以及如何设计一个好用的工具。
 answerFocus: 先把工具的名称、描述和参数 schema 给模型。模型决定是否调用并给出参数，运行时执行工具，再把结果回填给模型继续生成。
 followUps:
-  - 工具描述写不好会怎样？
-  - MCP 和普通 function calling 是什么关系？
+  - question: 工具描述写不好会怎样？
+    answer: 模型会选错工具、传错参数，或在不该调用时乱调用。描述要写清用途、参数、副作用和什么时候不该用。
+  - question: MCP 和普通 function calling 是什么关系？
+    answer: Function calling 是模型按约定输出工具名和参数；MCP 是把工具、资源和提示用统一协议接到各种客户端。MCP 服务最终通常仍落到可调用的函数上。
 ---
 
 典型流程：

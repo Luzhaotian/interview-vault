@@ -11,7 +11,8 @@ tags:
 question: 什么是闭包？请结合作用域链说明。
 answerFocus: 闭包是函数和其词法环境的组合。
 followUps:
-  - 闭包会造成内存泄漏吗？
+  - question: 闭包会造成内存泄漏吗？
+    answer: 闭包本身不是泄漏，长期持有不再需要的大对象才会让内存居高不下。
 ---
 
 函数可以记住定义时的变量。
@@ -29,7 +30,12 @@ describe('parseQuestionMarkdown', () => {
       tags: ['闭包', '作用域'],
       question: '什么是闭包？请结合作用域链说明。',
       answerFocus: '闭包是函数和其词法环境的组合。',
-      followUps: ['闭包会造成内存泄漏吗？'],
+      followUps: [
+        {
+          question: '闭包会造成内存泄漏吗？',
+          answer: '闭包本身不是泄漏，长期持有不再需要的大对象才会让内存居高不下。',
+        },
+      ],
       hot: false,
     })
     expect(question.answer).toContain('函数可以记住定义时的变量。')
@@ -43,5 +49,13 @@ describe('parseQuestionMarkdown', () => {
   it('rejects unknown categories', () => {
     const invalid = sample.replace('category: JavaScript', 'category: PHP')
     expect(() => parseQuestionMarkdown(invalid)).toThrow(/category/)
+  })
+
+  it('rejects follow-ups without answers', () => {
+    const invalid = sample.replace(
+      '    answer: 闭包本身不是泄漏，长期持有不再需要的大对象才会让内存居高不下。\n',
+      '',
+    )
+    expect(() => parseQuestionMarkdown(invalid)).toThrow(/follow-up/)
   })
 })

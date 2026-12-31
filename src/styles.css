@@ -729,9 +729,33 @@ h2 {
 }
 
 .follow-list {
+  display: grid;
+  gap: 12px;
   margin: 0;
-  padding-left: 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.follow-list li {
+  padding: 12px 14px;
+  background: var(--inset);
+  border-radius: var(--radius-control);
+}
+
+.follow-q,
+.follow-a {
+  margin: 0;
+}
+
+.follow-q {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.follow-a {
+  margin-top: 6px;
   color: var(--muted);
+  line-height: 1.7;
 }
 
 .pager {

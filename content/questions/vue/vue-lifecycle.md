@@ -8,8 +8,10 @@ tags:
 question: 请按顺序列出 Vue 3 组件从创建到卸载的主要生命周期，并说明请求和事件监听该放在哪。
 answerFocus: 创建后会 setup、beforeMount、mounted，更新时 beforeUpdate、updated，卸载时 beforeUnmount、unmounted。请求和订阅通常放在 mounted 或 onMounted，并在卸载时清理。
 followUps:
-  - setup 和 onMounted 有什么区别？
-  - 为什么清理逻辑要放在 onUnmounted？
+  - question: setup 和 onMounted 有什么区别？
+    answer: setup 在组件创建时同步执行，此时还拿不到真实 DOM；onMounted 在挂载完成后执行，适合访问节点、发请求后操作页面。
+  - question: 为什么清理逻辑要放在 onUnmounted？
+    answer: 组件销毁后，事件监听、定时器和订阅如果还在，就会泄漏或继续改已经不存在的界面。卸载时必须成对清理。
 ---
 
 Composition API 里常用这些钩子：

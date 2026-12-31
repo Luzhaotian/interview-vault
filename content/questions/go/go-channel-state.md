@@ -11,8 +11,10 @@ tags:
 question: 请分别说明对 nil channel 和已关闭 channel 做发送、接收、close 时的结果，以及如何判断 channel 是否已关闭。
 answerFocus: nil channel 的发送和接收会永久阻塞，close 会 panic。向已关闭 channel 发送或再次 close 会 panic；接收会先取完缓冲，之后返回零值和 ok=false。应用 v, ok := <-ch 区分“收到零值”和“已经关闭”。
 followUps:
-  - 为什么关闭应由发送方负责？
-  - nil channel 在 select 里有什么用？
+  - question: 为什么关闭应由发送方负责？
+    answer: 接收方不知道还有没有人会继续发送。发送方关闭才能表示“不会再有新数据”；接收方关闭容易让还在发送的协程 panic。
+  - question: nil channel 在 select 里有什么用？
+    answer: 对 nil channel 的发送和接收会永远阻塞，所以可以在 select 里把某个 case 临时关掉。常用来动态启用或禁用一路信号。
 ---
 
 把 channel 状态和操作分开记：

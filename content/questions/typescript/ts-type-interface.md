@@ -10,8 +10,10 @@ tags:
 question: type 和 interface 分别适合什么场景？它们在扩展和合并上有什么不同？
 answerFocus: interface 可以声明合并，更适合描述对象形状和对外 API；type 能表达联合、交叉、映射等更灵活的类型运算。日常对象类型两者都能用，团队统一即可。
 followUps:
-  - 什么是声明合并？
-  - 为什么联合类型通常用 type？
+  - question: 什么是声明合并？
+    answer: 同名 interface 或 namespace 可以自动合并成员。这也是 interface 适合扩展第三方类型、而 type 别名做不到的一点。
+  - question: 为什么联合类型通常用 type？
+    answer: 联合、交叉、条件类型这些组合能力是 type 别名更擅长的。interface 更适合描述可扩展的对象形状。
 ---
 
 相同点：都能描述对象结构，也都能被 `extends` 或交叉类型扩展。

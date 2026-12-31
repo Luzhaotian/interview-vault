@@ -9,8 +9,10 @@ tags:
 question: 请解释 React Hooks 的调用规则，以及为什么必须保持稳定的调用顺序。
 answerFocus: React 按调用顺序把 Hooks 存在组件对应的链表或数组里。条件调用会打乱顺序，导致状态错位。
 followUps:
-  - 自定义 Hook 为什么也要以 use 开头？
-  - 为什么函数组件每次渲染都会重新执行？
+  - question: 自定义 Hook 为什么也要以 use 开头？
+    answer: 这是约定，让人和 lint 规则能识别它内部用了 Hook，从而继续检查调用顺序。不叫 useXxx，规则就很难判断它是否遵守 Hooks 规则。
+  - question: 为什么函数组件每次渲染都会重新执行？
+    answer: 函数组件本身就是渲染函数。状态存在 React 内部，组件函数每次执行都根据最新 props 和 state 算出新的界面描述。
 ---
 
 函数组件每次渲染都会从头执行。React 不靠变量名识别 `useState`，而是靠“这是第几个 Hook”。

@@ -11,8 +11,10 @@ tags:
 question: 请比较 var、let、const 在作用域、提升、重复声明和暂时性死区上的差异。
 answerFocus: var 是函数作用域，会提升并初始化为 undefined。let 和 const 是块级作用域，声明前访问会触发暂时性死区。const 绑定不能重新赋值，但对象内容仍可变。
 followUps:
-  - 什么是暂时性死区？
-  - const 声明的对象为什么还能改属性？
+  - question: 什么是暂时性死区？
+    answer: let 和 const 在声明前不能访问，这段从块开始到声明语句之间的区域就叫暂时性死区。提前读取会报 ReferenceError。
+  - question: const 声明的对象为什么还能改属性？
+    answer: const 锁的是变量绑定，不是对象内容。绑定不能改指向另一个对象，但对象本身的属性仍可修改。
 ---
 
 面试时先把作用域说清楚：

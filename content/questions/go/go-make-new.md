@@ -9,8 +9,10 @@ tags:
 question: 请说明 make 和 new 分别做什么，以及 slice、map、channel 为什么要用 make。
 answerFocus: new(T) 分配一块零值内存并返回 *T。make 只用于 slice、map、channel，会初始化内部结构并返回可用的值本身，而不是指针。
 followUps:
-  - 只声明不 make 的 map 能直接写吗？
-  - 为什么 slice、map、channel 通常不用 new？
+  - question: 只声明不 make 的 map 能直接写吗？
+    answer: 不能。var m map[string]int 的零值是 nil，读通常得到零值，但写入会 panic。必须先 make 或用字面量初始化。
+  - question: 为什么 slice、map、channel 通常不用 new？
+    answer: new 只返回指向零值的指针。slice、map、channel 的可用状态需要 make 分配内部结构，只 new 出来往往还不能直接用。
 ---
 
 `new(T)` 得到的是指向零值的指针。对结构体还算常见，但对 slice、map、channel 不够，因为它们的零值还不能直接用。

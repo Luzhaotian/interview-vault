@@ -9,8 +9,10 @@ tags:
 question: 一个基础的前端 CI 流程通常包含哪些步骤？它解决什么问题？
 answerFocus: CI 在合并前自动安装依赖、做类型检查、lint、单测和构建，尽早发现“在我机器上能跑”的问题。
 followUps:
-  - CI 和 CD 有什么区别？
-  - 为什么要把 lockfile 提交进仓库？
+  - question: CI 和 CD 有什么区别？
+    answer: CI 是持续集成，关注合并后自动安装、检查和测试；CD 是持续交付或部署，把通过验证的产物发布到环境。
+  - question: 为什么要把 lockfile 提交进仓库？
+    answer: lockfile 锁住依赖树的精确版本，保证不同机器和 CI 装到同一套包。不提交就容易出现“我这儿能跑”。
 ---
 
 基础流水线通常包括：

@@ -10,8 +10,10 @@ tags:
 question: 多个 goroutine 同时读写 map 会怎样？常见的保护方式有哪些？
 answerFocus: 普通 map 不是并发安全的，并发读写可能直接 panic。可以用 mutex 或 RWMutex 保护，也可以在读多写少且键值模式合适时用 sync.Map。
 followUps:
-  - 为什么并发读也不建议裸奔？
-  - sync.Map 适合什么场景？
+  - question: 为什么并发读也不建议裸奔？
+    answer: Go map 在读写并发时可能直接 fatal，即使当前看起来只是读。只要存在并发写的可能，或运行时无法保证只读，就应加锁或换并发容器。
+  - question: sync.Map 适合什么场景？
+    answer: 适合键比较稳定、读多写少，或不同 goroutine 操作不同键的缓存。普通互斥 map 更直观，也更适合频繁更新同一批键。
 ---
 
 Go 的内建 map 没有内置锁。一个 goroutine 写、另一个同时读或写，运行时可能直接报 `concurrent map read and map write`。

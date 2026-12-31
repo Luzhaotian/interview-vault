@@ -59,7 +59,10 @@ export function AnswerPanel({ question }: { question: Question }) {
           <h2>可能追问</h2>
           <ul className="follow-list">
             {question.followUps.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item.question}>
+                <p className="follow-q">{item.question}</p>
+                <p className="follow-a">{item.answer}</p>
+              </li>
             ))}
           </ul>
         </section>

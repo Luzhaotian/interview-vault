@@ -9,8 +9,10 @@ tags:
 question: 请说明这三种资源提示分别做什么，以及用错会有什么代价。
 answerFocus: preconnect 提前做 DNS、TCP、TLS；preload 立刻下载当前页面很快要用的关键资源；prefetch 在空闲时取未来可能用到的资源。preload 用多了会和首屏资源抢带宽。
 followUps:
-  - 字体为什么常常需要 preload？
-  - modulepreload 适合什么文件？
+  - question: 字体为什么常常需要 preload？
+    answer: 字体常在 CSS 解析后才被发现，晚下载会造成文字闪动或布局跳动。preload 能让关键字体更早开始请求。
+  - question: modulepreload 适合什么文件？
+    answer: 适合即将执行的 ES 模块及其依赖。它会按模块图提前拉取，比普通 preload 更懂 import 关系。
 ---
 
 可以按时间来记：

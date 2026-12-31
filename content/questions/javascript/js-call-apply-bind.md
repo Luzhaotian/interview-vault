@@ -11,8 +11,10 @@ tags:
 question: 请说明 call、apply、bind 分别做什么，参数形式有何不同，以及各自适合什么场景。
 answerFocus: 三者都能指定函数的 this。call 和 apply 会立刻执行，区别是参数列表还是数组。bind 返回一个绑定了 this 和可选预设参数的新函数，稍后再调用。
 followUps:
-  - bind 之后还能再用 call 改 this 吗？
-  - 箭头函数为什么用 call 改不了 this？
+  - question: bind 之后还能再用 call 改 this 吗？
+    answer: 不能改掉 bind 已经固定的 this。call 或 apply 仍可传参，但 this 会保持 bind 时的那个值。
+  - question: 箭头函数为什么用 call 改不了 this？
+    answer: 箭头函数没有自己的 this，它捕获定义时外层的 this。call、apply、bind 都改变不了这个词法绑定。
 ---
 
 这三个方法都用来指定函数的 `this`，差别在调用时机和参数写法：

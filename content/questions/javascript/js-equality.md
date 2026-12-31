@@ -9,8 +9,10 @@ tags:
 question: 请说明 == 和 === 的判断规则，以及为什么项目里通常优先用 ===。
 answerFocus: === 要求类型和值都相同；== 会先做类型转换再比较。隐式转换容易写出难排查的结果，所以业务代码优先用 ===，只在明确需要宽松比较时再用 ==。
 followUps:
-  - Object.is 和 === 有什么不同？
-  - null == undefined 为什么是 true？
+  - question: Object.is 和 === 有什么不同？
+    answer: 大多数情况一样。差别在于 Object.is 认为 NaN 等于 NaN，并且能区分 +0 和 -0。
+  - question: null == undefined 为什么是 true？
+    answer: 这是 == 的特殊规则：null 和 undefined 互相宽松相等，但它们和其他值比较时不会再做这种转换。
 ---
 
 `===` 是严格相等：类型不同直接为 `false`，类型相同再比值。`NaN === NaN` 为 `false`，`+0 === -0` 为 `true`。

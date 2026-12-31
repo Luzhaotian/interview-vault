@@ -9,8 +9,10 @@ tags:
 question: 请说明 context 的取消、超时和传值能力，以及它在请求链路中的用法。
 answerFocus: context 用来在调用链中传递取消信号、截止时间和少量请求级数据。下游收到 Done 后应尽快退出，避免请求结束后还继续占资源。
 followUps:
-  - 为什么不建议把业务参数都塞进 context？
-  - WithTimeout 和 WithDeadline 有什么区别？
+  - question: 为什么不建议把业务参数都塞进 context？
+    answer: context 适合传递取消信号、截止时间和少量请求域元数据。业务参数应走显式函数参数，否则调用关系难查，类型也不安全。
+  - question: WithTimeout 和 WithDeadline 有什么区别？
+    answer: WithTimeout 从现在起再等多久，WithDeadline 等到某个绝对时间点。底层都是设定截止时间，只是表达方式不同。
 ---
 
 一个请求从网关进来后，可能要调数据库、缓存和下游 RPC。如果客户端已经断开，这些工作还继续跑，就是浪费。

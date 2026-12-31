@@ -9,8 +9,10 @@ tags:
 question: 请说明 Vue SSR 的基本流程，以及水合失败、跨请求状态污染这些常见问题。
 answerFocus: SSR 先在服务器把组件渲染成 HTML，浏览器再用水合接管交互。要注意服务端和客户端首屏输出一致，每个请求使用独立应用实例，避免把用户状态写进单例。
 followUps:
-  - 哪些生命周期在服务端不会执行？
-  - 客户端专有 API 应该放在哪里？
+  - question: 哪些生命周期在服务端不会执行？
+    answer: onMounted、onUpdated、onUnmounted 这些依赖浏览器 DOM 的钩子不会在服务端跑。服务端主要做数据准备和渲染字符串。
+  - question: 客户端专有 API 应该放在哪里？
+    answer: 放在 onMounted 或明确的客户端分支里，比如 window、document、localStorage。不要在 setup 顶层直接访问，否则 SSR 会报错或水合不一致。
 ---
 
 SSR 的目标是更快给出可看的首屏，并改善部分抓取场景。流程通常是：

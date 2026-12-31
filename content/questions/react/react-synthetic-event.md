@@ -9,8 +9,10 @@ tags:
 question: 请说明 React 为什么要封装合成事件，以及它和原生事件在监听位置、冒泡上有何不同。
 answerFocus: 合成事件是 React 对原生事件的统一封装，用来抹平浏览器差异并接入 React 的更新流程。React 17 起监听挂在根节点上，事件仍按 React 树冒泡，包括 Portal。
 followUps:
-  - e.stopPropagation 能阻止原生监听吗？
-  - React 事件和原生事件谁先执行？
+  - question: e.stopPropagation 能阻止原生监听吗？
+    answer: 它能阻止 React 合成事件继续传播，但不一定等于拦住所有原生监听，尤其是直接绑在节点或 window 上的监听。要分清事件系统边界。
+  - question: React 事件和原生事件谁先执行？
+    answer: 取决于监听挂在哪、处于捕获还是冒泡。不能简单记成永远谁先谁后，要以实际绑定位置为准。
 ---
 
 React 不会把 `onClick` 直接绑到每个 DOM 节点上，而是用合成事件统一处理：

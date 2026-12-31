@@ -9,8 +9,10 @@ tags:
 question: 请说明 new 一个构造函数时发生了哪些步骤，以及构造函数显式 return 对象会怎样。
 answerFocus: new 会创建新对象、把原型连到构造函数的 prototype、用这个对象作为 this 执行构造函数。如果构造函数返回对象，就用返回值；否则返回新创建的对象。
 followUps:
-  - 不用 new 直接调用构造函数会怎样？
-  - class 里的 constructor 和普通构造函数有什么不同？
+  - question: 不用 new 直接调用构造函数会怎样？
+    answer: 普通函数里的 this 会指向全局或 undefined，属性可能挂到错误对象上，严格模式下还可能直接报错。class 构造函数不用 new 调用会抛错。
+  - question: class 里的 constructor 和普通构造函数有什么不同？
+    answer: class 必须用 new 调用，默认处于严格模式，并且方法和继承走原型链。它是更清晰的语法，不是另一套对象模型。
 ---
 
 可以把 `new Foo()` 理解成这几步：

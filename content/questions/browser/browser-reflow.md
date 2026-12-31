@@ -10,8 +10,10 @@ tags:
 question: 请解释回流、重绘和合成，并给出减少回流的常见做法。
 answerFocus: 回流会重新计算布局，重绘只更新外观，合成则把图层交给 GPU。改几何属性容易触发回流；动画尽量用 transform 和 opacity，并避免频繁读写布局。
 followUps:
-  - 哪些属性通常只触发合成？
-  - 为什么先读 offsetHeight 再改样式容易卡？
+  - question: 哪些属性通常只触发合成？
+    answer: transform 和 opacity 通常只需合成，不必重新布局或绘制整页。这也是动画优先改这两个属性的原因。
+  - question: 为什么先读 offsetHeight 再改样式容易卡？
+    answer: 读取布局信息会迫使浏览器立刻结算尚未完成的样式和布局。如果读写交错，就会反复强制同步布局，造成卡顿。
 ---
 
 - 回流 reflow：元素尺寸、位置、结构变化后，浏览器重新计算布局。成本最高。

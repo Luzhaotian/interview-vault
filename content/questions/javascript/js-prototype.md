@@ -10,8 +10,10 @@ tags:
 question: 请解释 prototype、__proto__ 和原型链，以及它们如何实现继承。
 answerFocus: 每个函数都有 prototype，每个对象都通过原型指向另一个对象。读取属性时会沿着原型链向上查找。
 followUps:
-  - class 和原型继承是什么关系？
-  - Object.create(null) 有什么特点？
+  - question: class 和原型继承是什么关系？
+    answer: class 是原型继承的语法糖。实例方法仍放在 prototype 上，extends 也是在搭原型链。
+  - question: Object.create(null) 有什么特点？
+    answer: 它创建的对象没有原型，也就没有 toString、hasOwnProperty 这些默认方法。适合做纯字典，避免原型链上的键干扰。
 ---
 
 可以分三层说：

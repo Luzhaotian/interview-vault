@@ -9,8 +9,10 @@ tags:
 question: 请说明 satisfies 和类型注解、as 断言的区别，并举例它适合什么场景。
 answerFocus: satisfies 检查值是否符合某个类型，同时保留这个值本身更精确的推断结果。它比类型注解更不容易把字面量拓宽，也比 as 更安全。
 followUps:
-  - 什么时候仍然该用类型注解？
-  - as const 和 satisfies 能一起用吗？
+  - question: 什么时候仍然该用类型注解？
+    answer: 公共 API、函数参数、需要明确约束调用方时，注解更稳。satisfies 更适合“既要检查、又想保留推断出的窄类型”。
+  - question: as const 和 satisfies 能一起用吗？
+    answer: 能。常见写法是先 as const 收窄字面量，再用 satisfies 检查它是否符合某个更宽的类型，同时保住精确推断。
 ---
 
 给对象加类型注解时，TypeScript 会按注解后的类型继续使用，字面量信息可能被拓宽。`as` 则是强制断言，检查更松。

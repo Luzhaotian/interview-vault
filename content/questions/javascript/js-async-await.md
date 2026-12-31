@@ -11,8 +11,10 @@ tags:
 question: 请说明 async/await 的本质，以及串行、并行等待时该怎么写。
 answerFocus: async 函数一定返回 Promise。await 会暂停当前 async 函数，等 Promise 敲定后再继续。互不依赖的请求应先发出再一起 await，避免写成无意义的串行。
 followUps:
-  - await 后面不是 Promise 会怎样？
-  - 怎么处理 async 函数里的错误？
+  - question: await 后面不是 Promise 会怎样？
+    answer: 会被包装成已完成的 Promise，await 得到的就是那个值本身。它不会报错，但也不会带来真正的异步等待。
+  - question: 怎么处理 async 函数里的错误？
+    answer: 用 try/catch 包住 await，或让调用方对返回的 Promise 做 catch。漏掉的拒绝会变成未处理的 Promise 错误。
 ---
 
 `async/await` 是 Promise 的语法糖，让异步代码按同步顺序书写。

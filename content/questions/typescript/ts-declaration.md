@@ -9,8 +9,10 @@ tags:
 question: 什么是 .d.ts？给没有类型的 JS 库补类型时要注意什么？
 answerFocus: 声明文件只描述类型，不包含实现。它让 TypeScript 能检查 JS 模块、全局变量和第三方库。补类型时要写清导出、参数和返回值，并避免用 any 把检查全部关掉。
 followUps:
-  - declare module 和普通模块声明有什么区别？
-  - 为什么有的包要同时看 types 和源码？
+  - question: declare module 和普通模块声明有什么区别？
+    answer: declare module 用来补充或声明某个模块的类型，常见于给没有类型的包写声明；普通模块则是项目里真实存在的实现文件。
+  - question: 为什么有的包要同时看 types 和源码？
+    answer: 声明文件可能滞后、过宽或和实现不一致。对关键 API，对照源码才能确认参数、返回值和运行时行为。
 ---
 
 `.d.ts` 是类型说明书。业务代码引用某个模块时，编译器靠它知道导出了什么。

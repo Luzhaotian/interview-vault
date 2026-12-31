@@ -12,7 +12,12 @@ const questions: Question[] = [
     question: '什么是闭包？',
     answerFocus: '函数记住外部变量',
     answer: '闭包可以访问定义时的作用域。',
-    followUps: [],
+    followUps: [
+      {
+        question: '闭包会造成内存泄漏吗？',
+        answer: '长期持有大对象才会让内存居高不下。',
+      },
+    ],
   },
   {
     id: 'vue-ref',
@@ -41,6 +46,9 @@ describe('filterQuestions', () => {
     ])
     expect(filterQuestions(questions, { query: 'reactive' }).map((item) => item.id)).toEqual([
       'vue-ref',
+    ])
+    expect(filterQuestions(questions, { query: '居高不下' }).map((item) => item.id)).toEqual([
+      'js-closure',
     ])
   })
 

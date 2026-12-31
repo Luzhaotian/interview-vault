@@ -9,8 +9,10 @@ tags:
 question: 请比较轮询、长轮询和 WebSocket，并说明什么时候值得上 WebSocket。
 answerFocus: 轮询是客户端反复问服务器；长轮询是服务器有数据再返回。WebSocket 建立后可以双向推送，适合聊天、协作编辑、行情这类低延迟实时通信。普通查询接口不必上 WebSocket。
 followUps:
-  - WebSocket 断线后怎么重连？
-  - 它和 SSE 有什么区别？
+  - question: WebSocket 断线后怎么重连？
+    answer: 监听 close/error，按退避间隔重连，并在恢复后重新订阅或补拉断线期间的消息。还要限制重试次数，避免网络恢复前把服务打满。
+  - question: 它和 SSE 有什么区别？
+    answer: SSE 是服务器到浏览器的单向事件流，走普通 HTTP；WebSocket 是全双工，适合双方频繁互发。只需要推送时，SSE 更简单。
 ---
 
 几种实时方案可以这样选：

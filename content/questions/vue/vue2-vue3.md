@@ -11,8 +11,10 @@ tags:
 question: 请从响应式、API 风格、性能和生态几个方面对比 Vue 2 和 Vue 3。
 answerFocus: Vue 2 用 Object.defineProperty，难监听新增属性和数组下标。Vue 3 用 Proxy，并推荐 Composition API。Vue 3 还带来 Fragment、Teleport、更好的 TypeScript 支持和更小的打包体积。
 followUps:
-  - 为什么 Vue 2 检测不到对象新增属性？
-  - Options API 在 Vue 3 里还能用吗？
+  - question: 为什么 Vue 2 检测不到对象新增属性？
+    answer: Vue 2 在初始化时用 defineProperty 递归劫持已有属性。后来新增的键没有 getter/setter，界面就不会自动更新，需要 Vue.set。
+  - question: Options API 在 Vue 3 里还能用吗？
+    answer: 能。Vue 3 仍然支持 Options API，Composition API 是增量能力，不是强制替换。老项目可以逐步迁移。
 ---
 
 最常被问到的差异有这几条：

@@ -10,8 +10,10 @@ tags:
 question: 请说明普通函数和箭头函数里 this 的区别，以及常见的改变 this 的方式。
 answerFocus: 普通函数的 this 由调用方式决定：直接调用、对象方法、new、call/apply/bind。箭头函数没有自己的 this，会捕获定义时外层的 this。
 followUps:
-  - 为什么回调里经常丢失 this？
-  - bind 之后还能再改 this 吗？
+  - question: 为什么回调里经常丢失 this？
+    answer: 普通函数的 this 由调用方式决定。方法被当作回调传递后，不再以对象方法的形式调用，this 就不再指向原对象。
+  - question: bind 之后还能再改 this 吗？
+    answer: 不能。bind 返回的新函数已经固定 this，之后再用 call、apply 或再次 bind，都改不掉第一次绑定的对象。
 ---
 
 判断普通函数的 `this`，先看它怎么被调用：

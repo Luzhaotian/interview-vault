@@ -10,8 +10,10 @@ tags:
 question: 请说明浏览器事件循环中宏任务、微任务的执行顺序，并举例。
 answerFocus: 一次循环先执行一个宏任务，然后清空微任务队列，必要时再渲染。Promise.then 属于微任务，setTimeout 属于宏任务。
 followUps:
-  - async/await 在事件循环里如何表现？
-  - requestAnimationFrame 算宏任务还是微任务？
+  - question: async/await 在事件循环里如何表现？
+    answer: async 函数返回 Promise，await 后面的代码会作为微任务继续执行。它让异步流程看起来同步，但并不会跳出事件循环。
+  - question: requestAnimationFrame 算宏任务还是微任务？
+    answer: 它既不是普通宏任务也不是微任务，而是在下一次重绘前执行的回调。时机跟屏幕刷新走，适合做视觉更新。
 ---
 
 可以按这个顺序讲：

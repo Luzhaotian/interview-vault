@@ -11,8 +11,10 @@ tags:
 question: 请说明 select 的基本语义，以及如何用它做超时、取消和非阻塞收发。
 answerFocus: select 同时等待多个 channel 操作，随机选择一个已就绪的分支。配合 time.After 或 context.Done 可以做超时和取消。带 default 时，没有就绪分支就立刻走 default，变成非阻塞。
 followUps:
-  - 多个 case 同时就绪时会选哪个？
-  - 空 select 会发生什么？
+  - question: 多个 case 同时就绪时会选哪个？
+    answer: 会伪随机选一个就绪的 case，避免总是偏向写在前面的分支。不要依赖 select 的书写顺序来做优先级。
+  - question: 空 select 会发生什么？
+    answer: select{} 没有任何 case，会永远阻塞当前 goroutine。有时用来卡住主 goroutine，但更容易被误写成泄漏。
 ---
 
 `select` 用来同时等待多个 channel：

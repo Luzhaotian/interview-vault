@@ -9,8 +9,10 @@ tags:
 question: 请说明代码检查和代码格式化的分工，以及为什么两者都需要。
 answerFocus: ESLint 关注代码质量和潜在错误，比如未使用变量、Hooks 规则。Prettier 只负责统一格式，比如引号、缩进和换行。格式问题交给 Prettier，逻辑问题交给 ESLint，避免两套规则互相打架。
 followUps:
-  - 为什么要把 lint 放进 CI？
-  - lint-staged 解决什么问题？
+  - question: 为什么要把 lint 放进 CI？
+    answer: 本地可以漏跑或规则不一致，CI 能拦住明显的错误和风格漂移。它让主干上的代码始终经过同一套检查。
+  - question: lint-staged 解决什么问题？
+    answer: 它只对本次暂存的文件跑 lint 和格式化，避免每次提交都扫全仓库。反馈更快，也更容易在提交前修掉问题。
 ---
 
 两者目标不同：

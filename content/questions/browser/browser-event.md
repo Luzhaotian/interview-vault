@@ -9,8 +9,10 @@ tags:
 question: 请说明 DOM 事件流的三个阶段，以及事件委托的好处。
 answerFocus: 事件先从 window 捕获到目标，再冒泡回去。委托把监听放在父元素上，利用冒泡统一处理子元素事件。
 followUps:
-  - stopPropagation 和 preventDefault 有什么区别？
-  - 哪些事件不会冒泡？
+  - question: stopPropagation 和 preventDefault 有什么区别？
+    answer: stopPropagation 阻止事件继续往捕获/冒泡路径传播；preventDefault 阻止浏览器默认行为，比如跳转或勾选。两者互不替代。
+  - question: 哪些事件不会冒泡？
+    answer: 常见的有 focus、blur、mouseenter、mouseleave，以及部分媒体和资源事件。它们可以用捕获阶段监听。
 ---
 
 DOM 事件流分捕获、目标、冒泡三个阶段。默认监听发生在冒泡阶段。

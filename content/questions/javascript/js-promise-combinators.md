@@ -11,8 +11,10 @@ tags:
 question: 请说明这四个 Promise 组合方法的完成条件和失败条件，并各举一个适合的场景。
 answerFocus: all 要求全部成功，一个失败就整体失败。race 取最先敲定的那个，成功失败都算。allSettled 等全部结束，并返回每项结果。any 取第一个成功的，全部失败才失败。
 followUps:
-  - all 失败时，已经发出的请求会取消吗？
-  - 空数组传给这四个方法会怎样？
+  - question: all 失败时，已经发出的请求会取消吗？
+    answer: 不会自动取消。Promise.all 只是让结果 Promise 拒绝，已经发出的请求仍会继续，除非你自己用 AbortController 中止。
+  - question: 空数组传给这四个方法会怎样？
+    answer: all 和 allSettled 会马上得到空数组；race 会一直挂起；any 会马上以 AggregateError 拒绝。
 ---
 
 按“什么时候算完成、失败怎么处理”来记：

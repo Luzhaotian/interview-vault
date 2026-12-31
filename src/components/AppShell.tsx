@@ -1,9 +1,26 @@
-import { NavLink, Outlet } from 'react-router-dom'
-import { CATEGORIES } from '../content/types'
-import { questions } from '../content/loadQuestions'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { CATEGORIES, type Category } from '../content/types'
+import { getQuestionById, questions } from '../content/loadQuestions'
 import { shelfCode } from '../lib/callNumber'
 
+function activeShelfCategory(pathname: string): Category | undefined {
+  const libraryMatch = pathname.match(/^\/library\/([^/]+)$/)
+  if (libraryMatch) {
+    const category = decodeURIComponent(libraryMatch[1])
+    return CATEGORIES.includes(category as Category) ? (category as Category) : undefined
+  }
+
+  const questionMatch = pathname.match(/^\/q\/([^/]+)$/)
+  if (!questionMatch) return undefined
+  return getQuestionById(questionMatch[1])?.category
+}
+
 export function AppShell() {
+  const { pathname } = useLocation()
+  const shelfCategory = activeShelfCategory(pathname)
+  const libraryActive =
+    pathname === '/library' || pathname.startsWith('/library/') || pathname.startsWith('/q/')
+
   return (
     <div className="app-shell">
       <aside className="rail">
@@ -17,7 +34,9 @@ export function AppShell() {
           <NavLink to="/" end>
             首页
           </NavLink>
-          <NavLink to="/library">题库</NavLink>
+          <NavLink to="/library" className={libraryActive ? 'active' : undefined}>
+            题库
+          </NavLink>
           <NavLink to="/practice">刷题</NavLink>
           <NavLink to="/review">复习</NavLink>
         </nav>
@@ -29,7 +48,11 @@ export function AppShell() {
               <NavLink
                 key={category}
                 to={`/library/${encodeURIComponent(category)}`}
-                className="shelf-link"
+                className={({ isActive }) =>
+                  ['shelf-link', isActive || shelfCategory === category ? 'active' : '']
+                    .filter(Boolean)
+                    .join(' ')
+                }
               >
                 <span className="shelf-code">{shelfCode(category)}</span>
                 <span>{category}</span>

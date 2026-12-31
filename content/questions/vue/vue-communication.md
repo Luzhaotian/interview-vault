@@ -11,8 +11,10 @@ tags:
 question: 请按父子、跨层级、全局状态分别说明 Vue 里常用的通信方式，以及怎么选。
 answerFocus: 父子用 props 和 emits。跨层级用 provide/inject。多个页面共享的业务状态用 Pinia。不要用事件总线把所有通信都做成全局广播。
 followUps:
-  - provide/inject 为什么不适合当全局状态？
-  - 兄弟组件为什么不建议直接互调？
+  - question: provide/inject 为什么不适合当全局状态？
+    answer: 它适合祖先向后代传递依赖，但来源分散后很难追踪谁改了值。跨页面、可调试的全局状态更适合 Pinia 这类显式 store。
+  - question: 兄弟组件为什么不建议直接互调？
+    answer: 兄弟之间没有稳定的父子契约，直接互调会把组件耦死。更常见的做法是状态提升到共同父级，或交给 store。
 ---
 
 按距离选方式，比罗列 API 更清楚：

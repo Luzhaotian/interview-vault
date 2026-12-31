@@ -9,8 +9,10 @@ tags:
 question: 这三个 API 分别缓存什么？什么情况下用了也没有收益？
 answerFocus: memo 缓存组件渲染结果，useMemo 缓存计算结果，useCallback 缓存函数引用。只有在能避免昂贵计算或减少子组件无效渲染时才值得用，到处包裹反而增加比较成本。
 followUps:
-  - 为什么传给 memo 子组件的新对象会让缓存失效？
-  - React Compiler 会怎样影响这些手写优化？
+  - question: 为什么传给 memo 子组件的新对象会让缓存失效？
+    answer: memo 默认浅比较 props。父组件每次渲染都新建对象或函数，引用变了，子组件就会重新渲染。
+  - question: React Compiler 会怎样影响这些手写优化？
+    answer: 编译器能自动做一部分记忆化后，许多手写 memo、useMemo、useCallback 会变得没必要。但仍要保证渲染足够纯，才能让自动优化成立。
 ---
 
 - `React.memo`：props 浅比较没变时跳过函数组件重渲染

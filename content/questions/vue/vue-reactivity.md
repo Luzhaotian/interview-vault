@@ -10,8 +10,10 @@ tags:
 question: 请说明 Vue 3 如何通过 Proxy 实现响应式，以及依赖收集和触发更新的过程。
 answerFocus: Vue 3 用 Proxy 代理对象。读取时 track 收集 effect，修改时 trigger 通知更新。ref 则通过 .value 的 getter/setter 做同样的事。
 followUps:
-  - 为什么 Vue 3 不再用 Object.defineProperty？
-  - reactive 解构后为什么会丢失响应式？
+  - question: 为什么 Vue 3 不再用 Object.defineProperty？
+    answer: defineProperty 难以监听新增属性和数组下标变化，初始化时还要递归遍历。Proxy 可以代理整个对象，拦截更多操作。
+  - question: reactive 解构后为什么会丢失响应式？
+    answer: 解构拿到的是当时的普通值或普通引用，不再经过 Proxy 的 get。后续修改原对象时，解构出来的变量不会自动更新。
 ---
 
 Vue 3 的响应式核心是：

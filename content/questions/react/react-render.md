@@ -10,8 +10,10 @@ tags:
 question: 请说明 React 组件重新渲染的常见原因，以及如何避免无意义渲染。
 answerFocus: 自身 state 变化、父组件渲染、context 变化都会触发重渲染。可以用状态下沉、memo、稳定引用和合理拆分来减少无效渲染。
 followUps:
-  - useMemo 和 useCallback 什么时候真的有用？
-  - React 19 的编译器会改变哪些优化习惯？
+  - question: useMemo 和 useCallback 什么时候真的有用？
+    answer: 计算很贵，或要把稳定引用传给 memo 子组件、作为 effect 依赖时才值得用。到处包一层通常没有收益。
+  - question: React 19 的编译器会改变哪些优化习惯？
+    answer: 它会推动大家少手写记忆化，更多关注组件纯度和数据流。性能优化从“到处包 Hook”转向“让编译器能看懂代码”。
 ---
 
 常见触发原因：

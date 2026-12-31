@@ -9,8 +9,10 @@ tags:
 question: 请说明 Partial、Pick、Omit、Record 的用途，并各举一个使用场景。
 answerFocus: 这些工具类型基于已有类型做变换，避免重复声明。Partial 变可选，Pick 取字段，Omit 排除字段，Record 构造键值映射。
 followUps:
-  - 如何自己实现一个 Partial？
-  - ReturnType 适合什么场景？
+  - question: 如何自己实现一个 Partial？
+    answer: 用映射类型把每个属性变成可选：type MyPartial<T> = { [K in keyof T]?: T[K] }。
+  - question: ReturnType 适合什么场景？
+    answer: 当你想复用某个函数的返回类型，又不想手写一遍时很合适。比如根据工厂函数推导实例类型或接口响应类型。
 ---
 
 - `Partial<User>`：更新接口时，字段都可以缺省

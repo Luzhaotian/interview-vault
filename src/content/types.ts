@@ -14,6 +14,11 @@ export type Category = (typeof CATEGORIES)[number]
 export type Difficulty = 'easy' | 'medium' | 'hard'
 export type PracticeMark = 'known' | 'unknown'
 
+export type FollowUp = {
+  question: string
+  answer: string
+}
+
 export type Question = {
   id: string
   title: string
@@ -24,7 +29,7 @@ export type Question = {
   question: string
   answerFocus: string
   answer: string
-  followUps: string[]
+  followUps: FollowUp[]
 }
 
 export type QuestionFilters = {

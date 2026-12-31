@@ -1,19 +1,44 @@
-import { CATEGORIES, type Category, type Difficulty, type Question } from '../content/types'
+import {
+  CATEGORIES,
+  type Category,
+  type Difficulty,
+  type FollowUp,
+  type Question,
+} from '../content/types'
 
 const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard']
 
-function parseFrontmatter(raw: string): { data: Record<string, string | string[]>; body: string } {
+function parseFrontmatter(raw: string): {
+  data: Record<string, string | string[]>
+  followUps: FollowUp[]
+  body: string
+} {
   const match = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)
   if (!match) {
     throw new Error('Question markdown must start with YAML frontmatter')
   }
 
   const data: Record<string, string | string[]> = {}
+  const followUps: FollowUp[] = []
   let currentListKey: string | null = null
+  let currentFollowUp: FollowUp | null = null
 
   for (const line of match[1].split('\n')) {
+    const followQuestion = line.match(/^\s+-\s+question:\s*(.*)$/)
+    if (followQuestion && currentListKey === 'followUps') {
+      currentFollowUp = { question: followQuestion[1].trim(), answer: '' }
+      followUps.push(currentFollowUp)
+      continue
+    }
+
+    const followAnswer = line.match(/^\s+answer:\s*(.*)$/)
+    if (followAnswer && currentFollowUp) {
+      currentFollowUp.answer = followAnswer[1].trim()
+      continue
+    }
+
     const listItem = line.match(/^\s+-\s+(.*)$/)
-    if (listItem && currentListKey) {
+    if (listItem && currentListKey && currentListKey !== 'followUps') {
       const current = data[currentListKey]
       if (Array.isArray(current)) {
         current.push(listItem[1].trim())
@@ -28,12 +53,16 @@ function parseFrontmatter(raw: string): { data: Record<string, string | string[]
 
     const [, key, value] = pair
     if (value === '') {
-      data[key] = []
       currentListKey = key
+      currentFollowUp = null
+      if (key !== 'followUps') {
+        data[key] = []
+      }
       continue
     }
 
     currentListKey = null
+    currentFollowUp = null
     if (value.startsWith('[') && value.endsWith(']')) {
       data[key] = value
         .slice(1, -1)
@@ -46,7 +75,13 @@ function parseFrontmatter(raw: string): { data: Record<string, string | string[]
     data[key] = value.trim()
   }
 
-  return { data, body: match[2].trim() }
+  for (const item of followUps) {
+    if (!item.question || !item.answer) {
+      throw new Error('Each follow-up needs both question and answer')
+    }
+  }
+
+  return { data, followUps, body: match[2].trim() }
 }
 
 function asString(value: string | string[] | undefined, field: string): string {
@@ -62,7 +97,7 @@ function asStringArray(value: string | string[] | undefined): string[] {
 }
 
 export function parseQuestionMarkdown(raw: string): Question {
-  const { data, body } = parseFrontmatter(raw.replace(/\r\n/g, '\n'))
+  const { data, followUps, body } = parseFrontmatter(raw.replace(/\r\n/g, '\n'))
   const category = asString(data.category, 'category')
   const difficulty = asString(data.difficulty, 'difficulty')
 
@@ -83,6 +118,6 @@ export function parseQuestionMarkdown(raw: string): Question {
     question: asString(data.question, 'question'),
     answerFocus: asString(data.answerFocus, 'answerFocus'),
     answer: body,
-    followUps: asStringArray(data.followUps),
+    followUps,
   }
 }

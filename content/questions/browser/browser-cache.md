@@ -10,8 +10,10 @@ tags:
 question: 请说明强缓存、协商缓存的判断流程，以及常用响应头。
 answerFocus: 强缓存命中时浏览器直接用本地副本，不发请求；过期后再带条件头询问服务器，未修改则返回 304。
 followUps:
-  - Cache-Control 和 Expires 哪个优先级更高？
-  - 为什么静态资源常用 hash 文件名？
+  - question: Cache-Control 和 Expires 哪个优先级更高？
+    answer: 同时存在时 Cache-Control 优先。Expires 是绝对时间，容易受客户端时钟影响，现在更多用 max-age。
+  - question: 为什么静态资源常用 hash 文件名？
+    answer: 内容变了文件名就变，可以给旧文件配很长的强缓存。用户拿到新 HTML 后会去请求新 hash，不必担心缓存脏数据。
 ---
 
 流程可以这样讲：

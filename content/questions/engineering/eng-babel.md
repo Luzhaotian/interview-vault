@@ -10,8 +10,10 @@ tags:
 question: 请说明 Babel 的主要职责，以及它和 TypeScript 编译、打包工具的分工。
 answerFocus: Babel 把新语法或 JSX 转成目标环境能运行的 JavaScript，也可按需注入 polyfill。TypeScript 负责类型检查和类型擦除，Vite/webpack 负责依赖打包。现代项目里三者经常一起出现，但职责不同。
 followUps:
-  - browserslist 如何影响 Babel 输出？
-  - 为什么有了 Babel 还可能需要 core-js？
+  - question: browserslist 如何影响 Babel 输出？
+    answer: browserslist 告诉工具要兼容哪些浏览器。目标越旧，Babel 需要转换的语法和补的能力就越多，产物也更大。
+  - question: 为什么有了 Babel 还可能需要 core-js？
+    answer: Babel 主要转换语法，像 Promise、Array.includes 这类新 API 并不会自动出现。core-js 负责按需补这些运行时能力。
 ---
 
 Babel 是 JavaScript 编译器，主要做语法转换：

@@ -10,8 +10,10 @@ tags:
 question: 请实现一个符合基本 Promise/A+ 行为的 MyPromise，说明状态流转和 then 的异步执行。
 answerFocus: Promise 有 pending、fulfilled、rejected 三种状态，且只能改变一次。then 必须异步执行，并支持链式调用和值穿透。
 followUps:
-  - Promise.all 和 Promise.allSettled 有什么区别？
-  - 为什么 then 的回调要异步执行？
+  - question: Promise.all 和 Promise.allSettled 有什么区别？
+    answer: all 要全部成功才成功，一个失败就整体失败；allSettled 等全部结束，并分别给出成功或失败结果，适合收口一批互不影响的任务。
+  - question: 为什么 then 的回调要异步执行？
+    answer: 规范要求 then 回调进入微任务队列，保证 Promise 状态变化后的行为稳定，也避免当前调用栈里同步重入造成难以预料的顺序。
 ---
 
 面试时先讲约束，再写核心代码：

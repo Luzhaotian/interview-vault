@@ -16,13 +16,13 @@ npm run dev
 ## 功能
 
 - 按分类、难度、关键词查题
-- 题目详情里先看题，再展开答案
+- 题目详情默认展开答案，追问也带参考答案
 - 顺序练习、随机练习、每日一题、错题和收藏
 - 进度保存在浏览器本地
 
 ## 题目位置
 
-题目是 `content/questions/` 下的 Markdown 文件。新增题目时保持现有 frontmatter 字段即可。
+题目是 `content/questions/` 下的 Markdown 文件。新增题目时保持现有 frontmatter 字段即可；`followUps` 需要同时写 `question` 和 `answer`。
 
 ## 开发校验
 

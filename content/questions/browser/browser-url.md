@@ -10,8 +10,10 @@ tags:
 question: 请按顺序说明从输入 URL 到页面渲染的关键步骤。
 answerFocus: 先解析 URL 并查找缓存和 DNS，再建立 TCP/TLS 连接、发送 HTTP 请求。浏览器拿到 HTML 后构建 DOM/CSSOM，生成渲染树，完成布局和绘制。
 followUps:
-  - DNS 查询一般会经过哪几层缓存？
-  - 为什么 CSS 和 JS 会阻塞渲染？
+  - question: DNS 查询一般会经过哪几层缓存？
+    answer: 通常先看浏览器缓存、系统缓存和 hosts，再问本地 DNS 递归解析器；解析器还可能用自己的缓存，否则再逐级问根、顶级域和权威服务器。
+  - question: 为什么 CSS 和 JS 会阻塞渲染？
+    answer: CSS 会阻塞渲染树构建，同步 JS 可能改 DOM/CSSOM，浏览器必须等它们处理完才敢继续画。所以关键 CSS 和脚本顺序很重要。
 ---
 
 可以按这条主线回答：

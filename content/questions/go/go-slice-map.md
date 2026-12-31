@@ -10,8 +10,10 @@ tags:
 question: 请说明 slice 的底层结构，以及扩容和共享底层数组可能带来的问题。
 answerFocus: array 长度固定，slice 是对底层数组的视图，包含指针、长度和容量。append 可能扩容并更换底层数组，多个 slice 也可能共享同一段内存。
 followUps:
-  - 为什么 map 遍历顺序不稳定？
-  - 如何安全地复制一个 slice？
+  - question: 为什么 map 遍历顺序不稳定？
+    answer: 运行时会随机化遍历起点，避免程序依赖某种顺序。需要稳定输出时，应先取出键再排序。
+  - question: 如何安全地复制一个 slice？
+    answer: 新建足够长度的目标切片，再用 copy 复制元素。直接赋值只是共享底层数组，改一边会影响另一边。
 ---
 
 slice 可以理解成：

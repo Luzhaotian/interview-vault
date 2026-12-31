@@ -8,8 +8,10 @@ tags:
 question: 请说明 defer 的执行时机和顺序，以及它和返回值一起出现时要注意什么。
 answerFocus: defer 在函数返回前按后进先出执行。它可以用来关文件、解锁、recover。如果修改具名返回值，defer 里的赋值会影响最终返回结果。
 followUps:
-  - defer 里调用的参数什么时候求值？
-  - 循环里写 defer 有什么风险？
+  - question: defer 里调用的参数什么时候求值？
+    answer: defer 注册时就会求值参数，真正执行函数是在外层返回前。所以 defer fmt.Println(i) 打印的是注册那一刻的 i。
+  - question: 循环里写 defer 有什么风险？
+    answer: defer 要等函数返回才执行，不是每轮循环结束就跑。文件、锁如果堆到函数末尾才释放，可能拖住资源，循环很大时尤其危险。
 ---
 
 `defer` 会把函数调用推迟到当前函数返回前执行，多个 defer 按栈顺序，后注册的先执行。这让“打开之后立刻登记关闭”写起来很自然。

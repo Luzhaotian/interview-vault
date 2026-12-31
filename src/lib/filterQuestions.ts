@@ -31,6 +31,7 @@ export function filterQuestions(questions: Question[], filters: QuestionFilters)
       question.answer,
       question.category,
       question.tags.join(' '),
+      question.followUps.map((item) => `${item.question} ${item.answer}`).join(' '),
     ]
       .join(' ')
       .toLowerCase()
