@@ -8,6 +8,7 @@ export const CATEGORIES = [
   'Go',
   'Agent',
   '算法',
+  '数据库',
   '真实面试题一',
 ] as const
 
