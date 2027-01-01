@@ -11,6 +11,7 @@ const LANGUAGE_LABEL: Record<string, string> = {
   tsx: 'TSX',
   typescript: 'TypeScript',
   go: 'Go',
+  java: 'Java',
   vue: 'Vue',
 }
 

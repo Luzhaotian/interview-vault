@@ -11,6 +11,7 @@ const PREFIX: Record<Category, string> = {
   浏览器与网络: 'WEB',
   全站工程化: 'SITE',
   Go: 'GO',
+  Java: 'JAVA',
   Agent: 'AG',
   算法: 'ALGO',
   数据库: 'DB',

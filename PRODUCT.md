@@ -8,7 +8,7 @@ web
 
 ## Users
 
-中文准备技术面试的工程师，覆盖前端、全站工程化、Go、Agent、算法、数据库，以及单独存放的真实面试题。主要使用情境是在自己的电脑浏览器里，面试前或下班后打开题库：先查一道题并对照答案，或直接开一轮练习。次要情境是用手机快速翻题。
+中文准备技术面试的工程师，覆盖前端、全站工程化、Go、Java、Agent、算法、数据库，以及单独存放的真实面试题。主要使用情境是在自己的电脑浏览器里，面试前或下班后打开题库：先查一道题并对照答案，或直接开一轮练习。次要情境是用手机快速翻题。
 
 已确认：打开后查题和刷题都要一眼能进；查题、刷题、复习三条主路径必须保留；成品要像能用的工具，不要文档站、常见蓝白后台或营销落地页。
 
@@ -22,7 +22,7 @@ web
 
 ## Operating Context
 
-单机 Web 应用。开发地址 `http://127.0.0.1:5188/`。题目在 `content/questions/`，进度键为 `interview-vault-progress`。分类固定为 JavaScript、TypeScript、Vue、React、浏览器与网络、全站工程化、Go、Agent、算法、数据库、真实面试题一。
+单机 Web 应用。开发地址 `http://127.0.0.1:5188/`。题目在 `content/questions/`，进度键为 `interview-vault-progress`。分类固定为 JavaScript、TypeScript、Vue、React、浏览器与网络、全站工程化、Go、Java、Agent、算法、数据库、真实面试题一。
 
 ## Capabilities and Constraints
 
@@ -48,7 +48,7 @@ web
 
 ## Evidence on Hand
 
-- 种子题 317 道，分类题量不必相同，位于 `content/questions/`
+- 种子题 337 道，分类题量不必相同，位于 `content/questions/`
 - 现有页面：首页、题库、题目、刷题、练习会话、复习
 - 无用户评价、无公开数据、无品牌图
 

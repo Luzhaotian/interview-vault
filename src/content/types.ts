@@ -6,6 +6,7 @@ export const CATEGORIES = [
   '浏览器与网络',
   '全站工程化',
   'Go',
+  'Java',
   'Agent',
   '算法',
   '数据库',

@@ -214,7 +214,7 @@ components:
 
 ### Code Block
 
-墨色底代码块，顶部显示语言名，并按 JavaScript、TypeScript、Go、Vue 做语法高亮。
+墨色底代码块，顶部显示语言名，并按 JavaScript、TypeScript、Go、Java、Vue 做语法高亮。
 
 ## Do's and Don'ts
 
