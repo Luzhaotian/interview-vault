@@ -22,7 +22,7 @@ npm run dev
 
 ## 题目位置
 
-题目是 `content/questions/` 下的 Markdown 文件。新增题目时保持现有 frontmatter 字段即可；`followUps` 需要同时写 `question` 和 `answer`。
+题目是 `content/questions/` 下的 Markdown 文件。新增题目时保持现有 frontmatter 字段即可；`followUps` 需要同时写 `question` 和 `answer`。追问答案可以写成多行，解析时会拼成一段完整参考答案。
 
 ## 开发校验
 

@@ -2,29 +2,53 @@
 id: browser-http-basic
 title: HTTP 是什么？一次请求包含什么？
 category: 浏览器与网络
-hot: true
 difficulty: easy
 tags:
   - HTTP
-  - 基础
-question: 请说明 HTTP 的基本作用，以及请求和响应里通常有哪些部分。
-answerFocus: HTTP 是浏览器和服务器交换数据的协议。请求通常包括方法、路径、头和可选正文；响应包括状态码、头和正文。先把这几部分说清，再谈缓存、跨域和 HTTPS。
+  - 请求
+question: 请说明 HTTP 的基本特点，以及一次请求和响应分别包含哪些部分。
+answerFocus: HTTP 是应用层协议，通常跑在 TCP 或 QUIC 上，本身无状态。一次请求包含方法、路径、版本、头部和可选正文。一次响应包含状态码、头部和正文。无状态靠 Cookie、Token、Session 在应用层补上。HTTP/1.1 默认持久连接，HTTP/2 进一步多路复用。
 followUps:
-  - question: 状态码 200 和 404 分别表示什么？
-    answer: 200 表示成功，404 表示资源不存在。状态码用来让客户端快速判断结果类型。
-  - question: 请求头和请求体有什么不同？
-    answer: 头里放类型、身份、缓存等元信息，体里放真正提交的数据。
+  - question: HTTP 为什么说是无状态的？
+    answer: 协议本身不记住上一次请求是谁发的。服务器要识别用户，必须靠 Cookie、Authorization 这类额外信息。无状态让服务更容易扩展，但也要求每次请求自己带上身份。
+  - question: 请求头里常见哪些字段？
+    answer: Host、User-Agent、Accept、Content-Type、Authorization、Cookie、Cache-Control、Origin 都很常见。面试能按“内容协商、身份、缓存、跨域”分类说即可。
+  - question: HTTP 和 HTTPS 在报文结构上差很多吗？
+    answer: 应用层看到的方法和状态码差不多。差别是 HTTPS 先建立 TLS，再在加密通道里传 HTTP 报文。
 ---
 
-打开一个接口时，浏览器会发出请求，服务器返回响应。
+HTTP 用来在客户端和服务器之间传输超文本和其它资源。它的特点是：
 
-请求里常见：
+- 应用层协议
+- 请求-响应模型
+- 无状态
+- 可扩展，头部和内容类型都能协商
 
-- 方法：GET、POST 等
-- URL
-- Header，例如 `Content-Type`、`Authorization`
-- Body，POST 时常见 JSON
+一次请求大致是：
 
-响应里常见状态码、Header 和 Body。
+```http
+POST /api/login HTTP/1.1
+Host: example.com
+Content-Type: application/json
+Content-Length: 27
 
-面试时先建立这个骨架。后面的缓存、跨域、HTTPS 都是在这套请求响应上附加的规则。
+{"user":"ada","pwd":"***"}
+```
+
+包含：请求行、头部、空行、正文。
+
+一次响应大致是：
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+Set-Cookie: sid=abc; HttpOnly
+
+{"ok":true}
+```
+
+包含：状态行、头部、空行、正文。
+
+常见方法：`GET` 取资源，`POST` 提交，`PUT`/`PATCH` 更新，`DELETE` 删除，`OPTIONS` 预检，`HEAD` 只要头部。
+
+面试时把报文结构说清，再补无状态、持久连接、HTTPS 是加密通道这三点。

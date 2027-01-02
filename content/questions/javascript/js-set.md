@@ -2,26 +2,50 @@
 id: js-set
 title: Set 适合什么场景？
 category: JavaScript
-hot: true
 difficulty: easy
 tags:
   - Set
   - 去重
-question: 请说明 Set 的特点，以及它和数组去重、Map 的差别。
-answerFocus: Set 保存不重复的值，查找、插入、删除平均是常数时间。数组去重、集合运算、记录“是否出现过”都适合用它。
+question: 请说明 Set 的特点、和数组去重的关系，以及它和 WeakSet 的差别。
+answerFocus: Set 保存唯一值，查找和插入平均是常数时间，适合去重、成员判断和集合运算。它按 SameValueZero 比较，NaN 等于 NaN，对象按引用去重。WeakSet 只能放对象，弱引用，不能遍历，适合给对象打标记又不阻止回收。
 followUps:
-  - question: Set 里的对象为什么去不掉内容相同的两项？
-    answer: 对象按引用比较。两个内容一样但不是同一个对象，在 Set 里仍是两个值。
-  - question: WeakSet 和 Set 有什么不同？
-    answer: WeakSet 只能放对象，而且是弱引用，不能遍历。适合标记对象是否被处理过，又不阻止回收。
+  - question: Set 能去掉对象数组里内容相同的项吗？
+    answer: 默认不能。对象按引用比较，两个内容一样的对象仍是两个成员。要按业务键去重，应先取出 id 再放 Set，或用 Map 按键覆盖。
+  - question: Set 和数组互相转换怎么做？
+    answer: 数组转 Set 用 new Set(array)，Set 转数组用 [...set] 或 Array.from(set)。去重后再保持原顺序，这是最常见写法。
+  - question: WeakSet 为什么不能遍历？
+    answer: 成员可能随时被回收，遍历结果不稳定。它只提供 add、has、delete，用来标记对象是否处理过。
 ---
 
-`Set` 是值的集合，同一个值只会保留一份。它常用于：
+`Set` 是值的集合，同一个值只会出现一次。
 
-- 数组去重：`[...new Set(list)]`
-- 判断某个值是否出现过
-- 做并集、交集这类集合运算
+```js
+const ids = new Set([1, 2, 2, 3])
+ids.has(2) // true
+;[...ids] // [1, 2, 3]
+```
 
-和数组相比，`Set.has` 不需要线性扫描。和 `Map` 相比，它只关心“有没有这个值”，不保存键值对。
+相等规则接近 `===`，但 `NaN` 在 Set 里视为同一个值。对象、数组、函数按引用判断：
 
-注意 `NaN` 在 Set 里会被当成同一个值，但对象仍然按引用区分。
+```js
+const set = new Set()
+set.add({ id: 1 })
+set.add({ id: 1 })
+set.size // 2
+```
+
+常见场景：
+
+- 数组去重
+- 判断某个 id 是否已经处理
+- 求交集、并集、差集
+- 需要频繁 `has` 的查找，比数组 `includes` 更合适
+
+```js
+const a = new Set([1, 2, 3])
+const b = new Set([3, 4])
+const union = new Set([...a, ...b])
+const intersect = new Set([...a].filter((item) => b.has(item)))
+```
+
+`WeakSet` 的成员必须是对象，且是弱引用。对象没有其它引用时，可以被回收。它适合记录“这个 DOM 节点或实例是否已经绑定过事件”，又避免集合本身把节点留住。

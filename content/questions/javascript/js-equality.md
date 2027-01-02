@@ -2,25 +2,46 @@
 id: js-equality
 title: == 和 === 有什么区别？
 category: JavaScript
+hot: true
 difficulty: easy
 tags:
   - 相等
   - 类型转换
-question: 请说明 == 和 === 的判断规则，以及为什么项目里通常优先用 ===。
-answerFocus: === 要求类型和值都相同；== 会先做类型转换再比较。隐式转换容易写出难排查的结果，所以业务代码优先用 ===，只在明确需要宽松比较时再用 ==。
+question: 请说明 == 和 === 的比较规则，举出常见隐式转换陷阱，并说明 Object.is 和 SameValueZero 用在哪里。
+answerFocus: === 先要求类型相同，再比较值，NaN 不等于自身，+0 等于 -0。== 会先做类型转换再比较，规则多且容易踩坑，比如 [] == false、'' == 0。项目里默认用 ===。Object.is 能区分 NaN 和正负零。Set、Map 的键比较接近 SameValueZero，认为 NaN 等于 NaN。
 followUps:
-  - question: Object.is 和 === 有什么不同？
-    answer: 大多数情况一样。差别在于 Object.is 认为 NaN 等于 NaN，并且能区分 +0 和 -0。
+  - question: [] == ![] 为什么是 true？
+    answer: ![] 先变成 false，再变成 0。[] == 0 时，空数组会先 ToPrimitive 成空字符串，再转成 0，所以最后是 0 == 0。这是 == 转换规则叠在一起的结果，不是业务上真的相等。
   - question: null == undefined 为什么是 true？
-    answer: 这是 == 的特殊规则：null 和 undefined 互相宽松相等，但它们和其他值比较时不会再做这种转换。
+    answer: 规范规定这两个值用 == 比较时相等，并且它们不会再和其它值走这套宽松相等。null == 0 是 false。同时判断两者时可以用 value == null。
+  - question: 什么时候必须用 Object.is？
+    answer: 需要区分 NaN，或区分 +0 和 -0 时。比如实现 SameValue 语义、某些数学计算和底层比较。日常业务相等判断仍优先 ===。
 ---
 
-`===` 是严格相等：类型不同直接为 `false`，类型相同再比值。`NaN === NaN` 为 `false`，`+0 === -0` 为 `true`。
+`===` 的规则相对清楚：类型不同直接 false；类型相同再比值。例外是 `NaN !== NaN`，以及 `+0 === -0`。
 
-`==` 是宽松相等，常见转换包括：
+`==` 会转换类型，常见规则包括：
 
-- 数字和字符串比较时，把字符串转成数字
-- 布尔值先转成数字
-- `null == undefined` 为 `true`，它们和其它值宽松比较都是 `false`
+- `null == undefined` 为 true
+- 数字和字符串比较时，字符串转数字
+- 布尔值先转成数字，所以 `true == 1`，`false == 0`
+- 对象和原始值比较时，对象先 `ToPrimitive`
 
-面试时举一个反例就够：`'' == 0`、`false == '0'` 都是 `true`。这类结果很难靠直觉判断，所以默认用 `===`，需要比较对象内容时再自己写规则或用专门函数。
+```js
+'' == 0 // true
+'0' == 0 // true
+false == '0' // true
+[] == false // true
+[] == ![] // true
+null == 0 // false
+```
+
+这些结果很难靠直觉记住，所以业务代码默认 `===`。唯一常见例外是 `value == null`，用来同时排除 `null` 和 `undefined`。
+
+三种相等：
+
+- `===`：严格相等
+- `Object.is`：SameValue，`Object.is(NaN, NaN)` 为 true，`Object.is(+0, -0)` 为 false
+- SameValueZero：类似 Object.is，但认为 +0 等于 -0；`Set`、`Map`、`includes` 用这套
+
+面试时不要陷入背完整转换表，重点是：知道 `==` 会转换、能解释一两个经典坑、项目里为什么坚持 `===`。

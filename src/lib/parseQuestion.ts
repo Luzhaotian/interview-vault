@@ -22,18 +22,28 @@ function parseFrontmatter(raw: string): {
   const followUps: FollowUp[] = []
   let currentListKey: string | null = null
   let currentFollowUp: FollowUp | null = null
+  let readingFollowAnswer = false
 
   for (const line of match[1].split('\n')) {
     const followQuestion = line.match(/^\s+-\s+question:\s*(.*)$/)
     if (followQuestion && currentListKey === 'followUps') {
       currentFollowUp = { question: followQuestion[1].trim(), answer: '' }
       followUps.push(currentFollowUp)
+      readingFollowAnswer = false
       continue
     }
 
     const followAnswer = line.match(/^\s+answer:\s*(.*)$/)
     if (followAnswer && currentFollowUp) {
       currentFollowUp.answer = followAnswer[1].trim()
+      readingFollowAnswer = true
+      continue
+    }
+
+    if (readingFollowAnswer && currentFollowUp && /^\s+\S/.test(line) && !/^\s+-\s+/.test(line)) {
+      currentFollowUp.answer = currentFollowUp.answer
+        ? `${currentFollowUp.answer} ${line.trim()}`
+        : line.trim()
       continue
     }
 
@@ -55,6 +65,7 @@ function parseFrontmatter(raw: string): {
     if (value === '') {
       currentListKey = key
       currentFollowUp = null
+      readingFollowAnswer = false
       if (key !== 'followUps') {
         data[key] = []
       }
@@ -63,6 +74,7 @@ function parseFrontmatter(raw: string): {
 
     currentListKey = null
     currentFollowUp = null
+    readingFollowAnswer = false
     if (value.startsWith('[') && value.endsWith(']')) {
       data[key] = value
         .slice(1, -1)

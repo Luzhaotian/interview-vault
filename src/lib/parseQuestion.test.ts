@@ -58,4 +58,30 @@ describe('parseQuestionMarkdown', () => {
     )
     expect(() => parseQuestionMarkdown(invalid)).toThrow(/follow-up/)
   })
+
+  it('parses multiline follow-up answers', () => {
+    const multiline = sample.replace(
+      '    answer: 闭包本身不是泄漏，长期持有不再需要的大对象才会让内存居高不下。',
+      `    answer: 闭包本身不是泄漏。
+      如果内部函数一直被引用，它抓住的外部变量也无法回收。
+      长期挂着大对象，内存才会降不下来。`,
+    )
+
+    expect(parseQuestionMarkdown(multiline).followUps[0]?.answer).toBe(
+      '闭包本身不是泄漏。 如果内部函数一直被引用，它抓住的外部变量也无法回收。 长期挂着大对象，内存才会降不下来。',
+    )
+  })
+
+  it('parses follow-up answers that start on the next indented line', () => {
+    const multiline = sample.replace(
+      '    answer: 闭包本身不是泄漏，长期持有不再需要的大对象才会让内存居高不下。',
+      `    answer:
+      闭包本身不是泄漏。
+      如果内部函数一直被引用，它抓住的外部变量也无法回收。`,
+    )
+
+    expect(parseQuestionMarkdown(multiline).followUps[0]?.answer).toBe(
+      '闭包本身不是泄漏。 如果内部函数一直被引用，它抓住的外部变量也无法回收。',
+    )
+  })
 })

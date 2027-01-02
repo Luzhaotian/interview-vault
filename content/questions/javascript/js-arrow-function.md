@@ -7,19 +7,50 @@ difficulty: easy
 tags:
   - 箭头函数
   - this
-question: 请说明箭头函数和普通函数在 this、arguments、构造调用上的差别。
-answerFocus: 箭头函数没有自己的 this、arguments 和 prototype，也不能当构造函数。它的 this 来自定义时的外层作用域。
+question: 请从 this、arguments、构造调用、prototype 和方法定义几个方面比较箭头函数和普通函数。
+answerFocus: 箭头函数没有自己的 this、arguments、super、new.target，也不能当构造函数，没有 prototype。this 在定义时沿用外层词法环境，call/apply/bind 改不了。对象方法和需要动态 this 的场景应使用普通函数；回调里想保留外层 this 时适合箭头函数。
 followUps:
-  - question: 箭头函数适合写对象方法吗？
-    answer: 通常不适合。对象方法往往需要 this 指向调用它的对象，箭头函数会拿到外层 this，容易变成 undefined 或 window。
-  - question: 为什么箭头函数不能 new？
-    answer: 它没有 [[Construct]]，也没有 prototype。强行 new 会直接报错。
+  - question: 箭头函数能当构造函数吗？
+    answer: 不能。对箭头函数使用 new 会抛 TypeError。它也没有 prototype，无法作为传统构造函数给实例挂共享方法。
+  - question: 对象字面量里的方法为什么不建议写成箭头函数？
+    answer: 对象字面量不会创建新的 this。箭头函数会拿到外层 this，通常不是这个对象本身。方法简写或普通函数才能让 obj.fn() 的 this 指向 obj。
+  - question: 箭头函数里怎么拿到调用参数？
+    answer: 它没有 arguments，要用剩余参数 (...args)。如果确实需要 arguments，只能改回普通函数。
 ---
 
-箭头函数是更短的函数写法，但语义和普通函数不同。
+箭头函数不是普通函数的简写那么简单，它改掉了函数的几项能力。
 
-- `this`：箭头函数捕获定义时的外层 `this`，`call`、`apply`、`bind` 都改不了
-- `arguments`：箭头函数没有自己的 `arguments`，需要时用剩余参数
-- 构造调用：不能 `new`，也没有 `prototype`
+| 能力         | 普通函数       | 箭头函数          |
+| ------------ | -------------- | ----------------- |
+| this         | 由调用方式决定 | 捕获外层词法 this |
+| arguments    | 有             | 没有              |
+| new          | 可以           | 不可以            |
+| prototype    | 有             | 没有              |
+| 作为对象方法 | 常用           | 通常不合适        |
 
-适合回调、数组方法和需要保留外层 `this` 的场景。需要动态 `this` 的对象方法、构造函数，继续用普通函数。
+```js
+const user = {
+  name: 'Ada',
+  say() {
+    const inner = () => this.name
+    return inner()
+  },
+}
+user.say() // 'Ada'
+```
+
+这里箭头函数没有自己的 `this`，所以能读到 `say` 方法里的 `this`。如果 `say` 本身写成箭头函数，`this` 就不是 `user`。
+
+适合箭头函数的场景：
+
+- 数组方法回调
+- 定时器和 Promise 回调里保留外层 this
+- 简短的纯函数
+
+不适合的场景：
+
+- 对象方法、DOM 事件里需要 `this` 指向元素
+- 构造函数
+- 需要 `arguments` 或 `prototype` 的老代码
+
+面试时举一个“回调丢失 this，改成箭头函数后恢复”的例子，再补一句“所以对象方法不要盲目改成箭头函数”，就比较完整。

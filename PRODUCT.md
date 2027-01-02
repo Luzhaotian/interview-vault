@@ -48,7 +48,7 @@ web
 
 ## Evidence on Hand
 
-- 种子题 337 道，分类题量不必相同，位于 `content/questions/`
+- 种子题 385 道，分类题量不必相同，位于 `content/questions/`
 - 现有页面：首页、题库、题目、刷题、练习会话、复习
 - 无用户评价、无公开数据、无品牌图
 

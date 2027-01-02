@@ -2,26 +2,47 @@
 id: browser-html-semantic
 title: 什么是语义化 HTML？
 category: 浏览器与网络
-hot: true
 difficulty: easy
 tags:
   - HTML
-  - 基础
-question: 请说明语义化标签的作用，以及为什么不要到处都用 div。
-answerFocus: 语义化是让标签表达内容含义，比如 header、nav、main、button。它对可读性、无障碍和默认键盘交互都有帮助。能用合适标签时，不要全换成无意义容器。
+  - 语义化
+question: 请说明语义化 HTML 是什么，为什么要用，以及常见标签该怎么选。
+answerFocus: 语义化是用合适的标签表达内容含义，而不是全靠 div。它帮助浏览器、搜索引擎和辅助技术理解页面结构，也让代码更好维护。标题用 h1-h6，导航用 nav，主内容用 main，文章用 article，按钮就用 button，不要用 div 模拟可点击控件。
 followUps:
-  - question: 用 div 加点击事件能代替 button 吗？
-    answer: 能做出样子，但默认焦点、键盘回车和辅助技术支持都更差。可点击操作优先用 button。
-  - question: 语义化对 SEO 有没有帮助？
-    answer: 有一定帮助。更重要的是结构和可访问性，搜索引擎也更容易理解页面主次。
+  - question: 为什么不要用 div 当按钮？
+    answer: div 默认不能聚焦，也没有按钮的键盘行为。用原生 button 能获得焦点、回车空格触发和辅助技术识别。自己模拟这些成本高，还容易漏。
+  - question: article 和 section 怎么选？
+    answer: article 表示可独立分发的完整内容，比如一篇帖子。section 表示文档里的一个主题区块，通常带标题。分不清时先看这块内容离开当前页是否仍完整。
+  - question: 语义化和 SEO、无障碍是什么关系？
+    answer: 搜索引擎和读屏软件都依赖结构信息。语义化不能单独保证排名或无障碍，但乱堆 div 会让两者都更难做好。
 ---
 
-常见语义标签：
+语义化就是让标签名表达“这是什么”，而不是只表达“这是一块盒子”。
 
-- `header`、`nav`、`main`、`footer`
-- `article`、`section`
-- `button`、`label`
+常见选择：
 
-它们让人和辅助工具知道“这是导航”“这是主内容”“这是按钮”。div 只是容器，本身没有这些含义。
+- 页面结构：`header`、`nav`、`main`、`aside`、`footer`
+- 内容：`article`、`section`、`h1`-`h6`、`p`、`figure`
+- 交互：`button`、`a`、`form`、`label`、`input`
+- 列表：`ul`、`ol`、`li`
 
-面试时举一个反例：用 div 模拟按钮，看起来像，用起来不像。
+好处：
+
+- 读屏软件能按标题和地标跳转
+- 键盘用户能用原生控件
+- 代码可读，样式和结构分离更清楚
+- 搜索引擎更容易理解页面重点
+
+反例：
+
+```html
+<div class="btn" onclick="submit()">提交</div>
+```
+
+应写成：
+
+```html
+<button type="submit">提交</button>
+```
+
+注意：语义化不是标签越多越好。没有独立含义的布局容器，用 `div` 完全合理。面试时强调“内容和交互用对标签”，不要把语义化说成某种框架规范。
